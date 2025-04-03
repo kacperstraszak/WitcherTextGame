@@ -1,23 +1,30 @@
-show_options(main_gate) :-
-    writeln('a) "Stary Narakort" - głośna, dobrze oświetlona'),
-    writeln('b) "Pod Lisem" - mniejsza, podejrzana'),
-    writeln('c) Rozbić obóz za miastem').
+describe_location :-
+    location(Loc),
+    (Loc == gate -> describe_gate;
+     Loc == narakort -> describe_narakort;
+     Loc == fox_inn -> describe_fox_inn;
+     writeln('Błąd lokalizacji: nieznana lokalizacja')).
 
-show_options(old_narakort) :-
-    writeln('a) Zamówić piwo'),
-    writeln('b) Zapytać o nocleg'),
-    writeln('c) Wyjść').
+describe_gate :-
+    writeln('Stoisz przed Bramą Powroźniczą. Przed tobą dwie karczmy:'),
+    writeln('a) "Stary Narakort" - gwar, światła, ryzyko rozpoznania'),
+    writeln('b) "Pod Lisem" - nora, gdzie nikt nie zadaje pytań... dopóki płacisz').
 
-show_options(fox_inn) :-
-    writeln('a) Zamówić piwo'),
-    writeln('b) Przekupić karczmarza'),
-    writeln('c) Zastraszyć obecnych').
+describe_narakort :-
+    writeln('Hazardziści przy barze rzucają kośćmi. Jeden zauważa twoje medaliony:'),
+    writeln('"Rivski, co nie? Masz ochotę postawić monetę?"'),
+    writeln('a) Zagraj w kości (stawka: 1 moneta)'),
+    writeln('b) Wyjdź do "Pod Lisem"').
 
-location_description(main_gate) :-
-    writeln('Stoisz przed Bramą Powroźniczą. Widzisz dwie karczmy:').
-
-location_description(old_narakort) :-
-    writeln('W "Starym Narakorcie" jest gwarno i tłoczno.').
-
-location_description(fox_inn) :-
-    writeln('W karczmie "Pod Lisem" jest ciemno i pusto.').
+describe_fox_inn :-
+    has_beer(HasBeer),
+    (HasBeer == true ->
+        writeln('Trzymasz w ręku ciężki gliniany kufel. Ospowaty drągal wbija w ciebie wzrok.'),
+        writeln('a) Rzuć kuflem w drągala'),
+        writeln('b) Poproś o nocleg (20 monet)')
+    ;
+        writeln('Zatęchła izba. Karczmarz oskarża cię wzrokiem:'),
+        writeln('a) "Piwo" (2 monety)'),
+        writeln('b) "Nocleg" (20 monet)'),
+        writeln('c) Wyjdź')
+    ).

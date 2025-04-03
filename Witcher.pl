@@ -1,47 +1,42 @@
-:- dynamic i_am_at/1, holding/1, reputation/1, health/1, gold/1.
-:- retractall(i_am_at(_)), retractall(holding(_)), retractall(reputation(_)), 
-   retractall(health(_)), retractall(gold(_)).
+:- dynamic location/1, health/1, gold/1, has_beer/1, threw_mug/1, in_combat/0.
 
-% Ładowanie modułów
-:- [locations, stats, items, interactions, combat, endings].
-
-% Inicjalizacja gry
+% Inicjalizacja
 start :-
-    writeln('Witaj w grze "Noc w Wyzimie"!'),
-    writeln('Jesteś rivskim przybyszem w mieście Wyzima.'),
-    writeln('Późne popołudnie, kramy są już zamknięte, a uliczka pusta.'),
-    writeln('Masz na sobie czarny płaszcz i prowadzisz konia.'),
-    nl,
-    assert(i_am_at(main_gate)),
-    assert(health(100)),
+    % Czyszczenie starych danych
+    retractall(location(_)),
+    retractall(health(_)),
+    retractall(gold(_)),
+    retractall(has_beer(_)),
+    retractall(threw_mug(_)),
+    retractall(in_combat),
+    
+    % Inicjalizacja stanu gry
+    assert(location(gate)),
+    assert(health(50)),
     assert(gold(15)),
-    assert(reputation(0)),
-    look.
+    assert(has_beer(false)),
+    assert(threw_mug(false)),
+    
+    % Wyświetlenie powitania
+    writeln('Witaj w grze "Wiedźmin"!'),
+    writeln('Późne popołudnie, kramy zamknięte.'),
+    describe_location.
 
-look :-
-    i_am_at(Place),
-    location_description(Place),
-    show_options(Place).
-
-% System wyborów
+% Podstawowe komendy
 a :- handle_choice(a).
 b :- handle_choice(b).
 c :- handle_choice(c).
 
-handle_choice(Choice) :-
-    i_am_at(Place),
-    (location_choice(Place, Choice) ->
-        true
-    ;
-        writeln('Niepoprawny wybór. Spróbuj ponownie.'),
-        nl, look
-    ).
-
-% Podstawowe komendy
 stats :-
-    health(H),
+    health(HP),
     gold(G),
-    reputation(R),
-    format('Zdrowie: ~w~nZłoto: ~w~nReputacja: ~w~n', [H, G, R]).
+    format('Zdrowie: ~w~nZłoto: ~w monet~n', [HP, G]).
 
-:- initialization(start).
+% Załaduj inne pliki
+:- [locations].
+:- [interactions].
+:- [combat].
+:- [endings].
+
+% Uruchomienie gry
+:- start.

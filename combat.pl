@@ -1,36 +1,30 @@
-start_combat([Enemy, Health]) :-
-    combat_loop(Enemy, Health).
+start_combat :-
+    assert(in_combat),
+    writeln('Ospowaty drągal wstaje z ławy, dwóch jego kumpli otacza cię:'),
+    combat_status.
 
-combat_loop(Enemy, Health) :-
-    Health > 0,
-    health(PlayerHealth),
-    PlayerHealth > 0,
-    format('Walka z ~w (życie: ~w)~n', [Enemy, Health]),
-    writeln('a) Szybki atak (mniejsze obrażenia)'),
-    writeln('b) Mocny atak (większe obrażenia)'),
-    read_line_to_string(user_input, Choice),
-    (Choice = "a" ->
-        random_between(5, 15, Damage),
-        format('Zadajesz ~w obrażeń!~n', [Damage]),
-        NewHealth is Health - Damage
-    ; Choice = "b" ->
-        random_between(10, 20, Damage),
-        format('Zadajesz ~w obrażeń!~n', [Damage]),
-        NewHealth is Health - Damage
+combat_status :-
+    health(HP),
+    (HP =< 0 -> bad_ending;
+    format('Twoje zdrowie: ~w~n', [HP]),
+    writeln('a) Szybki sztych (8-12 dmg)'),
+    writeln('b) Mocne uderzenie (12-20 dmg, wpisz "moc." w 5 sekund)')).
+
+handle_combat(a) :-
+    random(8, 13, Dmg),
+    apply_damage(dragan, Dmg).
+
+handle_combat(b) :-
+    writeln('Wpisz "moc." w ciągu 5 sekund:'),
+    get_time(Start),
+    read_line_to_string(user_input, Input),
+    get_time(End),
+    (Input == "moc.", End - Start < 5 ->
+        random(12, 21, Dmg),
+        apply_damage(dragan, Dmg)
     ;
-        writeln('Niepoprawny wybór!'),
-        NewHealth = Health
-    ),
-    (NewHealth =< 0 ->
-        format('Pokonałeś ~w!~n', [Enemy])
-    ;
-        random_between(5, 15, EnemyDamage),
-        update_health(-EnemyDamage),
-        format('~w zadaje ci ~w obrażeń!~n', [Enemy, EnemyDamage]),
-        health(NewPlayerHealth),
-        (NewPlayerHealth =< 0 ->
-            bad_ending
-        ;
-            combat_loop(Enemy, NewHealth)
-        )
+        writeln('Za wolno! Tracisz szansę na atak.')
     ).
+
+apply_damage(_, Dmg) :-
+    format('Zadajesz ~w obrażeń!~n', [Dmg]).

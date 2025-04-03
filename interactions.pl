@@ -1,84 +1,91 @@
-location_choice(main_gate, a) :-
-    retract(i_am_at(main_gate)),
-    assert(i_am_at(old_narakort)),
-    writeln('Wchodzisz do "Starego Narakortu". Jest gwarno i tłoczno.'),
-    look.
+handle_choice(a) :-
+    location(gate),
+    !,
+    retract(location(gate)),
+    assert(location(narakort)),
+    describe_narakort.
 
-location_choice(main_gate, b) :-
-    retract(i_am_at(main_gate)),
-    assert(i_am_at(fox_inn)),
-    writeln('Wchodzisz do karczmy "Pod Lisem". Jest ciemno i pusto.'),
-    look.
+handle_choice(b) :-
+    location(gate),
+    !,
+    retract(location(gate)),
+    assert(location(fox_inn)),
+    describe_fox_inn.
 
-location_choice(main_gate, c) :-
-    retract(i_am_at(main_gate)),
-    assert(i_am_at(forest_camp)),
-    writeln('Rozbijasz obóz w lesie za miastem.'),
-    random_event(forest_camp).
+handle_choice(a) :-
+    location(narakort),
+    !,
+    gold(G),
+    (G >= 1 ->
+        retract(gold(G)),
+        NewGold is G - 1,
+        assert(gold(NewGold)),
+        play_dice_game
+    ;
+        writeln('Nie masz monet!')
+    ).
 
-location_choice(old_narakort, a) :-
-    writeln('Pijesz piwo i obserwujesz otoczenie. Nikt nie zwraca na ciebie uwagi.').
+handle_choice(b) :-
+    location(narakort),
+    !,
+    retract(location(narakort)),
+    assert(location(fox_inn)),
+    describe_fox_inn.
 
-location_choice(old_narakort, b) :-
+handle_choice(a) :-
+    location(fox_inn),
+    has_beer(false),
+    !,
+    gold(G),
+    (G >= 2 ->
+        retract(gold(G)),
+        NewGold is G - 2,
+        assert(gold(NewGold)),
+        retract(has_beer(false)),
+        assert(has_beer(true)),
+        describe_fox_inn
+    ;
+        writeln('Nie stać cię na piwo!')
+    ).
+
+handle_choice(b) :-
+    location(fox_inn),
+    !,
     gold(G),
     (G >= 20 ->
-        update_gold(-20),
-        writeln('Wynajmujesz pokój na noc. Rankiem opuszczasz karczmę.'),
-        peaceful_ending
+        retract(gold(G)),
+        NewGold is G - 20,
+        assert(gold(NewGold)),
+        good_ending
     ;
-        writeln('Nie stać cię na nocleg. Musisz szukać innego miejsca.'),
-        retract(i_am_at(old_narakort)),
-        assert(i_am_at(main_gate)),
-        look
+        writeln('Nie stać cię na nocleg!')
     ).
 
-location_choice(old_narakort, c) :-
-    retract(i_am_at(old_narakort)),
-    assert(i_am_at(main_gate)),
-    look.
+handle_choice(c) :-
+    location(fox_inn),
+    !,
+    retract(location(fox_inn)),
+    assert(location(gate)),
+    describe_gate.
 
-location_choice(fox_inn, a) :-
-    writeln('Karczmarz podaje ci piwo. W kącie siedzi podejrzany typ.').
-
-location_choice(fox_inn, b) :-
-    gold(G),
-    (G >= 10 ->
-        update_gold(-10),
-        writeln('Karczmarz chowa monetę i wskazuje ci pokój.'),
-        sleep_in_room
+play_dice_game :-
+    random(3, 19, PlayerRoll),
+    random(3, 19, BankRoll),
+    format('Twój rzut: ~w vs bank: ~w  (cel: 24)~n', [PlayerRoll, BankRoll]),
+    (PlayerRoll > 24 -> 
+        writeln('Wygrałeś! +2 monety'),
+        gold(G),
+        NewG is G + 2,
+        retract(gold(G)),
+        assert(gold(NewG))
     ;
-        writeln('Nie masz wystarczająco złota. Karczmarz kręci nosem.')
-    ).
-
-location_choice(fox_inn, c) :-
-    writeln('Próbujesz zastraszyć obecnych...'),
-    reputation(Rep),
-    (Rep >= 3 ->
-        writeln('Pokazujesz miecz. Wszyscy się odsuwają.'),
-        writeln('"Możesz zostać, ale nie sprawiaj kłopotów" - mówi karczmarz.')
+     PlayerRoll > BankRoll -> 
+        writeln('Wygrałeś! +1 moneta'),
+        gold(G),
+        NewG is G + 1,
+        retract(gold(G)),
+        assert(gold(NewG))
     ;
-        writeln('Wybucha bójka!'),
-        start_combat([thug, 40])
-    ).
-
-random_event(forest_camp) :-
-    random(1, 101, Roll),
-    (Roll =< 70 ->
-        writeln('Noc mija spokojnie. Rankiem ruszasz w dalszą drogę.'),
-        peaceful_ending
-    ;
-        writeln('W nocy zostajesz napadnięty!'),
-        start_combat([bandit, 30])
-    ).
-
-sleep_in_room :-
-    random(1, 101, Roll),
-    (Roll =< 50 ->
-        writeln('Śpisz spokojnie. Rankiem opuszczasz karczmę.'),
-        retract(i_am_at(fox_inn)),
-        assert(i_am_at(main_gate)),
-        look
-    ;
-        writeln('W nocy słyszysz podejrzane szelesty...'),
-        start_combat([thief, 25])
-    ).
+        writeln('Przegrałeś! -1 moneta')
+    ),
+    describe_narakort.
