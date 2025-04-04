@@ -10,6 +10,7 @@ start :-
     cleanup,
     init_game_state,
     writeln('Witaj w grze "Wiedźmin"!'),
+    writeln('ROZDZIAŁ I.'), nl,
     pomoc,
     writeln('Jest późne popołudnie, kramy powroźników i rymarzy juz zamkniete, a uliczka pusta.'),
     writeln('W powietrzu unosi się zapach gotowanej kapusty i smoły, mieszając się z ostrą wonią rynsztoków.'),
