@@ -1,25 +1,25 @@
 /* The Wither (Act II) by Julian Mossakowski */
 /*
 # :- set_prolog_flag(encoding, utf8).
-# [act_two_first].
+# [act_two].
 */
-:- dynamic ja/1, masz/1, etap/1, brak/1, cierpliwosc_velerada/1, playing/0.
-:- retractall(ja(_)), retractall(masz(_)), retractall(brak(_)), retractall(etap(_)), retractall(cierpliwosc_velerada(_)).
+:- dynamic ja/1, masz/1, etap/1, brak/1, cierpliwość_velerada/1, playing/0.
+:- retractall(ja(_)), retractall(masz(_)), retractall(brak(_)), retractall(etap(_)), retractall(cierpliwość_velerada(_)).
 :- retractall(przedstawiles_sie).
 
 ja(stoje).
 velerad_woli_zebys_usiadl(dalej).
-mozesz_usiasc(blizej).
+mozesz_usiasc(bliżej).
 mozesz_usiasc(dalej).
-masz(ogloszenie).
+masz(ogłoszenie).
 masz(medalion).
 etap(1).
-cierpliwosc_velerada(3).
+cierpliwość_velerada(3).
 playing.
 
 /* Siadanie bywa ciezkie */
 
-usiadz(X) :-
+usiądź(X) :-
         etap(1),
         velerad_woli_zebys_usiadl(X),
         retractall(ja(_)),
@@ -29,7 +29,7 @@ usiadz(X) :-
         assert(etap(2)),
         dialog(2), !.
 
-usiadz(X) :-
+usiądź(X) :-
         etap(1),
         mozesz_usiasc(X),
         retractall(ja(_)),
@@ -41,7 +41,7 @@ usiadz(X) :-
         assert(etap(2)),
         dialog(2), !.
 
-usiadz(X) :-
+usiądź(X) :-
         ja(stoje),
         velerad_woli_zebys_usiadl(X),
         retractall(ja(_)),
@@ -50,7 +50,7 @@ usiadz(X) :-
         etap(_),
         loop_dialog(_), !.
 
-usiadz(X) :-
+usiądź(X) :-
         ja(stoje),
         retractall(ja(_)),
         assert(ja(X)),
@@ -61,13 +61,13 @@ usiadz(X) :-
         etap(_),
         loop_dialog(_), !.
 
-usiadz(X) :-
+usiądź(X) :-
         ja(X),
         write('Już tutaj siedzisz. Przestań się wiercić i odpowiedz Veleradowi.'), nl,
         etap(_),
         loop_dialog(_), !.
 
-usiadz(X) :-
+usiądź(X) :-
         mozesz_usiasc(X),
         velerad_woli_zebys_usiadl(X),
         retractall(ja(-)),
@@ -76,7 +76,7 @@ usiadz(X) :-
         etap(_),
         loop_dialog(_), !.
 
-usiadz(X) :-
+usiądź(X) :-
         mozesz_usiasc(X),
         retractall(ja(-)),
         assert(ja(X)),
@@ -86,15 +86,15 @@ usiadz(X) :-
         etap(_),
         loop_dialog(_), !.
 
-usiadz(_) :-
-        write(' Możesz usiąść tylko BLIZEJ lub DALEJ. '), nl, !.
+usiądź(_) :-
+        write(' Możesz usiąść tylko BLIŻEJ lub DALEJ. '), nl, !.
 
 /* Zwą mnie bezimienny*/
-przedstaw_sie :-
+przedstaw_się :-
         przedstawiles_sie,
         write('Velerad juz to słyszał. Powiedziałbym mu coś, co chce usłyszeć.'), nl, !.
 
-przedstaw_sie :-
+przedstaw_się :-
         etap(4),
         assert(przedstawiles_sie),
         write('- Nazywam się Geralt.'), nl,
@@ -103,7 +103,7 @@ przedstaw_sie :-
         write('Velerad westchnął.'), nl,
         loop_dialog(4), !.
 
-przedstaw_sie :-
+przedstaw_się :-
         etap(5),
         assert(przedstawiles_sie),
         write('- Nazywam się Geralt.'), nl,
@@ -113,7 +113,7 @@ przedstaw_sie :-
         assert(etap(6)),
         dialog(6), !.
 
-przedstaw_sie :-
+przedstaw_się :-
         etap(1),
         assert(przedstawiles_sie),
         write('- Nazywam się Geralt.'), nl,
@@ -127,7 +127,7 @@ przedstaw_sie :-
         assert(etap(2)),
         dialog(2), !.
 
-przedstaw_sie :-
+przedstaw_się :-
         assert(przedstawiles_sie),
         write('- Nazywam się Geralt.'), nl,
         write('- Z Rivii, jak wnoszę z wymowy? - Velerad zdenerwował się lekko.'), nl,
@@ -139,16 +139,16 @@ przedstaw_sie :-
         loop_dialog(B), !.
 
 /* Pokaż mi swoje towary*/
-pokaz(medalion) :-
+pokaż(medalion) :-
         brak(medalion),
         write('Velerad juz wie, kim jest Geralt. Może warto spróbować czegoś innego.'), nl, !.
 
-pokaz(ogloszenie) :-
-        brak(ogloszenie),
+pokaż(ogłoszenie) :-
+        brak(ogłoszenie),
         write('Zmięte ogłoszenie wciąż leży na stole. Chyba nic więcej nie można dodać.'), nl, !.
 
 
-pokaz(medalion) :-
+pokaż(medalion) :-
         etap(1),
         retractall(masz(medalion)),
         assert(brak(medalion)),
@@ -161,7 +161,7 @@ pokaz(medalion) :-
         assert(etap(2)),
         dialog(2), !.
 
-pokaz(medalion) :-
+pokaż(medalion) :-
         etap(2),
         retractall(masz(medalion)),
         assert(brak(medalion)),
@@ -174,7 +174,7 @@ pokaz(medalion) :-
         write('Czy może jest jakieś inne wyjaśnienie dla wiedźmina, żeby mordować bywalców karczm miejskich?'), nl,
         loop_dialog(2), !.
 
-pokaz(medalion) :-
+pokaż(medalion) :-
         etap(3),
         retractall(masz(medalion)),
         assert(brak(medalion)),
@@ -184,7 +184,7 @@ pokaz(medalion) :-
         retract(etap(3)),
         sub_decyzja(1), !.
 
-pokaz(medalion) :-
+pokaż(medalion) :-
         etap(4),
         retractall(masz(medalion)),
         assert(brak(medalion)),
@@ -194,11 +194,11 @@ pokaz(medalion) :-
         sub_decyzja(3), !.
 
 
-pokaz(ogloszenie) :-
+pokaż(ogłoszenie) :-
         etap(1),
-        retractall(masz(ogloszenie)),
-        assert(brak(ogloszenie)),
-        write('Spokojnym krokiem Geralt podchodzi do Velerada, chcac wreczyc mu znalezione ogloszenie. '),
+        retractall(masz(ogłoszenie)),
+        assert(brak(ogłoszenie)),
+        write('Spokojnym krokiem Geralt podchodzi do Velerada, chcac wreczyc mu znalezione ogłoszenie. '),
         write('To jak się poruszasz daje Veleradowi poczucie, że nie skrzywdzisz go, jednak '),
         write('zaciska mocniej dłoń na buzdyganie. '), nl,
         !, trac_cierpliwosc,
@@ -207,15 +207,15 @@ pokaz(ogloszenie) :-
         assert(etap(3)),
         dialog(3), !.
 
-pokaz(ogloszenie) :-
+pokaż(ogłoszenie) :-
         etap(2),
-        retractall(masz(ogloszenie)),
-        assert(brak(ogloszenie)),
+        retractall(masz(ogłoszenie)),
+        assert(brak(ogłoszenie)),
         retract(etap(2)),
         assert(etap(3)),
         dialog(3), !.
 
-pokaz(_) :-
+pokaż(_) :-
         write('Obawiam się, że nie wiem o co ci chodzi.'), nl, !.
 
 /* Pytanie 'czy'*/
@@ -336,7 +336,7 @@ dialog(2) :-
         write('mości rozbójniku, zanim pojdziesz do lochu? Trzech zabitych, proba rzucenia '),
         write('uroku, niezle, calkiem niezle. Za takie rzeczy u nas w Wyzimie wbija się na pal. '),
         write('Ale ze mnie sprawiedliwy człek, wyslucham cie przedtem. Mów.'),nl,
-        writ('To dobry moment, żeby pokazać to ogłoszenie'), nl.
+        write('To dobry moment, żeby pokazać to ogłoszenie'), nl.
 
 dialog(3) :-
         masz(medalion),
@@ -413,17 +413,17 @@ ekwipunek.
 
 trac_cierpliwosc :-
         nl,write('Nie jestem pewien, czy to był dobry pomysł. '),
-        cierpliwosc_velerada(X),
+        cierpliwość_velerada(X),
         zmniejsz_cierpliwosc(X).
 
 zmniejsz_cierpliwosc(3) :-
-        retract(cierpliwosc_velerada(3)),
-        assert(cierpliwosc_velerada(2)),
+        retract(cierpliwość_velerada(3)),
+        assert(cierpliwość_velerada(2)),
         write('Velerad nie jest zadowolony. Zostały ci jeszcze dwie szanse.'), nl, nl.
 
 zmniejsz_cierpliwosc(2) :-
-        retract(cierpliwosc_velerada(2)),
-        assert(cierpliwosc_velerada(1)),
+        retract(cierpliwość_velerada(2)),
+        assert(cierpliwość_velerada(1)),
         write('Velerad nie jest zadowolony. Została ci ostatnia szansa.'), nl, nl.
 
 zmniejsz_cierpliwosc(1) :-
@@ -435,18 +435,18 @@ game_over :-
         write('Velerad zawolal straznikow czatujacych za drzwiami. - Zabierzcie go do aresztu. I '),
         write('przygotujcie pal na jutrzejszą egzekucje.'),nl,nl,
         write('Następnego dnia, kiedy publiczność zebrała się przy rynku, by podziwiać egzekucję, dokonałeś żywota 8 stóp nad ziemią nabity na pal.'),nl, nl,
-        [act_two_first], retract(playing),
+        [act_two], retract(playing),
         write("Jeśli chcesz spróbować jeszcze raz, napisz 'start.'").
 
 instrukcje :- 
         write("Dostepne komendy:"), nl,
         write("instrukcje - wyswietla ową wiadomość."), nl,
-        write("usiadz(X) - usiądziesz w wybranym miejscu."), nl,
-        write("pokaz(X) - pokazujesz przedmiot ze swojego ekwipunku"), nl,
+        write("usiądz(X) - usiądziesz w wybranym miejscu (DALEJ, albo BLIŻEJ)."), nl,
+        write("pokaż(X) - pokazujesz przedmiot ze swojego ekwipunku"), nl,
         write("potwierdz - czasem szkoda słów na wyrażanie, że się rozumie - kiwnięcie głową wystarczy."), nl,
         write("zaprzecz - nie musisz się zawsze ze wszystkimi zgadzać - czasem możesz wyrazić swoje odmienne zdanie"), nl,
-        write('przedstaw_sie - Imię ma moc - warto wiedzieć, kiedy go użyć. Lepiej, żeby twoi wrogowie nie wiedzieli jak się nazywasz. '), nl,
-        write('cierpliwosc_velerada - Pokaże ci, ile razy możesz się pomylić, zanim Velerad straci cierpliwość. '), nl,
+        write('przedstaw_się - Imię ma moc - warto wiedzieć, kiedy go użyć. Lepiej, żeby twoi wrogowie nie wiedzieli jak się nazywasz. '), nl,
+        write('cierpliwość_velerada - Pokaże ci, ile razy możesz się pomylić, zanim Velerad straci cierpliwość. '), nl,
         write('ekwipunek - wyświetla przedmioty, które masz przy sobie.'), nl,
         nl.
 
@@ -459,9 +459,9 @@ start :-
         write('Nie usmiechało mu się pozostanie sam na sam z tobą.'),nl,
         write('- Wyjdźcie - rozkazał strażnikom w końcu. Nie przeszukali cię dokładnie - zabrali całą broń, '),
         write('owszem, ale wciąż masz swój wiedźmiński MEDALION, potwierdzający twoją tożsamość zawodowego łowcy potworów '),
-        write('oraz OGLOSZENIE z rozstajów, które cię sprowadziło do tego miasta. Mogą być przydatne w tej rozmowie. '), nl,
+        write('oraz OGŁOSZENIE z rozstajów, które cię sprowadziło do tego miasta. Mogą być przydatne w tej rozmowie. '), nl,
         write('- A ty siadaj. Nie, nie tu. Tam dalej, jeśli wola.'),nl,
         write('Twój wyglad i zachowanie w karczmie dawało mu powodów, żeby się ciebie bać. Lepiej robić, co karze.'), nl,
-        write('Możesz usiąść BLIZEJ lub DALEJ od niego.'), nl,
+        write('Możesz usiąść BLIŻEJ lub DALEJ od niego.'), nl,
         assert(playing),
         nl.
