@@ -330,7 +330,7 @@ dialog(3) :-
         sub_dialog(1).
 
 dialog(4) :-
-        write('Znak wiedźmiński masz?'), nl.
+        write('medalion wiedźmiński masz?'), nl.
 
 dialog(5) :-
         write('- Imię jakies masz? Może być byle jakie, nie pytam z ciekawości, tylko dla ułatwienia rozmowy. '), nl.
@@ -381,7 +381,7 @@ loop_dialog(3) :-
         write('- No słucham. Zrozumiałes?'), nl.
 
 loop_dialog(4) :-
-        write('-A mogłbys mi pokazać, proszę, ten znak?'), nl.
+        write('-A mogłbys mi pokazać, proszę, ten medalion?'), nl.
 
 loop_dialog(5) :-
         write('- Szkoda ceregieli. Już nieważne o te morderstwa, chcę z tobą normalnie pogadać. Dasz mi jakieś imię, którego mogę użyć?'), nl.
