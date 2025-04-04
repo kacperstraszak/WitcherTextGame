@@ -11,6 +11,11 @@
 :- retractall(niedawana(_)),  retractall(spotkal(_)).
 
 :- [convos].
+:- unload_file(combat).
+:- unload_file(dice_game).
+:- unload_file(endings).
+:- unload_file(interactions).
+:- unload_file(locations).
 
 rozmowca(velerad).
 nie_wiem_o(krol).

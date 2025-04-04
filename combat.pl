@@ -79,8 +79,7 @@ apply_damage_to_buddy(Damage) :-
     format('Zadajesz ~w obrażeń kumplowi!~n', [Damage]),
     (NewHP > 0 ->
         format('Kumpel ma jeszcze ~w zdrowia.~n', [NewHP])
-    ; writeln('"Matko..." - kumpel osuwa się na kolana i pada.')),
-    check_victory.
+    ; writeln('"Matko..." - kumpel osuwa się na kolana i pada.')).
 
 kill_heavy :-
     heavy_health(HP), HP > 0,
