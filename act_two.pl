@@ -426,15 +426,17 @@ game_over :-
         fail.  
 
 instrukcje :- 
+        write("==============================================================================================="), nl,
         write("Dostepne komendy:"), nl,
-        write("instrukcje - wyswietla ową wiadomość."), nl,
-        write("usiądź(X) - usiądziesz w wybranym miejscu (DALEJ, albo BLIŻEJ)."), nl,
-        write("pokaż(X) - pokazujesz przedmiot ze swojego ekwipunku"), nl,
-        write("potwierdź - czasem szkoda słów na wyrażanie, że się rozumie - kiwnięcie głową wystarczy."), nl,
-        write("zaprzecz - nie musisz się zawsze ze wszystkimi zgadzać - czasem możesz wyrazić swoje odmienne zdanie"), nl,
-        write('przedstaw_się - Imię ma moc - warto wiedzieć, kiedy go użyć. Lepiej, żeby twoi wrogowie nie wiedzieli jak się nazywasz. '), nl,
-        write('cierpliwość_velerada - Pokaże ci, ile razy możesz się pomylić, zanim Velerad straci cierpliwość. '), nl,
-        write('ekwipunek - wyświetla przedmioty, które masz przy sobie.'), nl,
+        write("         instrukcje - wyswietla ową wiadomość."), nl,
+        write("         usiądź(X) - usiądziesz w wybranym miejscu (DALEJ, albo BLIŻEJ)."), nl,
+        write("         pokaż(X) - pokazujesz przedmiot ze swojego ekwipunku"), nl,
+        write("         potwierdź - czasem szkoda słów na wyrażanie, że się rozumie - kiwnięcie głową wystarczy."), nl,
+        write("         zaprzecz - nie musisz się zawsze ze wszystkimi zgadzać - czasem możesz wyrazić swoje odmienne zdanie"), nl,
+        write('         przedstaw_się - Imię ma moc - warto wiedzieć, kiedy go użyć. Lepiej, żeby twoi wrogowie nie wiedzieli jak się nazywasz. '), nl,
+        write('         cierpliwość_velerada - Pokaże ci, ile razy możesz się pomylić, zanim Velerad straci cierpliwość. '), nl,
+        write('         ekwipunek - wyświetla przedmioty, które masz przy sobie.'), nl,
+        write("==============================================================================================="), nl,
         nl.
 
 tak :-
@@ -458,5 +460,5 @@ tak :-
         write('- A ty siadaj. Nie, nie tu. Tam dalej, jeśli wola.'),nl,
         write('Twój wyglad i zachowanie w karczmie dawało mu powodów, żeby się ciebie bać. Lepiej robić, co każe.'), nl,
         write('Możesz usiąść BLIŻEJ lub DALEJ od niego.'), nl,
-        nl.
+        nl, !.
 :- tak.

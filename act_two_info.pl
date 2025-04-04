@@ -4,18 +4,22 @@
 */
 :- unload_file(act_two).
 
-:- set_prolog_flag(encoding, utf8).
-:- dynamic rozmowca/1, powinienem_sprawdzic/1, spotkal/1, run/0.
-:- dynamic nie_wiem_o/1, wiem_o/1.
-:- retractall(rozmowca(_)),  retractall(nie_wiem_o(_)), retractall(powinienem_sprawdzic(_)).
-:- retractall(niedawana(_)),  retractall(spotkal(_)).
 
-:- [convos].
 :- unload_file(combat).
 :- unload_file(dice_game).
 :- unload_file(endings).
 :- unload_file(interactions).
 :- unload_file(locations).
+
+:- dynamic rozmowca/1, powinienem_sprawdzic/1, spotkal/1, run/0.
+:- dynamic nie_wiem_o/1, wiem_o/1.
+:- retractall(rozmowca(_)),  retractall(nie_wiem_o(_)), retractall(powinienem_sprawdzic(_)).
+:- retractall(niedawana(_)),  retractall(spotkal(_)).
+
+
+
+:- [convos].
+
 
 rozmowca(velerad).
 nie_wiem_o(krol).
@@ -76,7 +80,7 @@ run :-
     write('No i jeszcze to do kompletu! - postukał w ogłoszenie, wciąż leżące na stole. - Strzyga! U nas w Wyzimie!'),nl, nl,
     write('     Teraz przyszła pora, abyś zebrał informacje o zleceniu. Każdy detal Geraltowi się przyda, więc upewnij się, że niczego '),
     write('nie przegapiłeś, zanim udasz się walczyć ze strzygą.'), nl,
-    gen_options.
+    gen_options, !.
 
 
 :- run.

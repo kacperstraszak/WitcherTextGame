@@ -40,8 +40,7 @@ a :-
 ksieżyca, ludzie ginęli zawsze. Ale wychodzi tylko podczas pełni, a i to nie kazdej. '), nl,
     write('- Czy był chociaż jeden wypadek ataku za dnia?'), nl,
     write('- Nie. Za dnia nie. '), nl,
-    ending(ab), !,
-    gen_options, !.
+    ending(ab), !.
 
 a :-
     rozmowca(velerad),
@@ -100,8 +99,7 @@ sie o tym duzo.'),
 stwierdzenie padlo. Mialo to byc proste, wrecz nie wymagajace zdolnosci magicznych, i jak
 zrozumialem, wystarczylo, aby ktos spedzil noc, od zachodu slonca do trzecich kurów, w
 podziemiu, przy sarkofagu. '),nl,
-    ending(ab), !,
-    gen_options, !.
+    ending(ab), !.
 
 
 
@@ -158,6 +156,7 @@ c :-
 c :-
     rozmowca(segelin),
     assert(meeting),
+    retract(powinienem_sprawdzic(mlynarz)),
     write('- Zawsze pożera ofiary?'),nl,
     write('- Niech cię, Geralt, zaraz wieczerza będzie. Tfu! Pożera, nadgryza, zostawia, róznie, zależnie od
 humoru zapewne. Jednemu tylko głowe odgryzla, paru wybebeszyła, a paru ogryzła na czysto, do
@@ -173,10 +172,12 @@ przeżył. Trudno będzie nam dzisiaj powiedzieć gdzie jest, tak dawno to było
 
 ending(c) :-
     powinienem_sprawdzic(_),
-    write('Jeśli chcesz, może uda nam się załatwić tobie spotkanie z nim.').
+    write('Jeśli chcesz, może uda nam się załatwić tobie spotkanie z nim.'),
+    gen_options, !.   
 
 ending(ab) :-
-    powinienem_sprawdzic(_).
+    powinienem_sprawdzic(_),
+    gen_options, !.
 
 ending(_) :-
     ending.
@@ -204,6 +205,6 @@ wierzę ci. Jeśli mi obiecasz, że zrobisz wszystko, co w twojej mocy, żeby j�
 
 
 
-funnel:
+funnel:-
     nl, write("============================================================================="), nl,
     write("Tu się wczytuje akt III"), nl.

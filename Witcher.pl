@@ -32,9 +32,6 @@ init_game_state :-
     assert(has_beer(false)),
     assert(threw_mug(false)).
 
-a :- handle_choice(a).
-b :- handle_choice(b).
-c :- handle_choice(c).
 
 pomoc :- 
     writeln('Dostępne komendy:'),
