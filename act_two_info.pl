@@ -70,10 +70,7 @@ start :-
     write('No i jeszcze to do kompletu! - postukał w ogłoszenie, wciąż leżące na stole. - Strzyga! U nas w Wyzimie!'),nl, nl,
     write('     Teraz przyszła pora, abyś zebrał informacje o zleceniu. Każdy detal Geraltowi się przyda, więc upewnij się, że niczego '),
     write('nie przegapiłeś, zanim udasz się walczyć ze strzygą.'), nl,
-    write('     Wybierz jedną z opcji:'), nl,
-    write('     a. "To król daje zlecenie. Więcej dowiem się od niego."'), nl,
-    write('     b. "Szczegóły, Velerad."'), nl,
-    write('     c. "Czy jacyś inni wiedźmini podejmowali się zlecenia?"'), nl.
+    gen_options.
 
 
 :- start.

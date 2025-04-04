@@ -220,15 +220,15 @@ pokaż(_) :-
 
 /* Pytanie 'czy'*/
 
-potwierdz :-
+potwierdź :-
         etap(1),
         write('Po długim spacerze ze strazą do tego pokoju warto odpocząć. Wybierz gdzie chcesz usiąść.'), nl, !.
 
-potwierdz :- 
+potwierdź :- 
         etap(2),
         loop_dialog(2), !.
 
-potwierdz :-
+potwierdź :-
         etap(3),
         write('Kiwa głową na znak, że zrozumiał. Velerad sapnął gniewnie.'), nl,
         retract(etap(3)),
@@ -236,21 +236,21 @@ potwierdz :-
 
 
 
-potwierdz :-
+potwierdź :-
         etap(4),
         write('- Mam. - Odpowiada krótko'), nl, 
         !, trac_cierpliwosc,
         playing,
         loop_dialog(4), !.
 
-potwierdz :-
+potwierdź :-
         etap(5),
         write('- Mam. - Odpowiada krótko'), nl, 
         !, trac_cierpliwosc,
         playing,
         loop_dialog(5), !.
 
-potwierdz :-
+potwierdź :-
         write('- Pewnie.'), nl,
         dialog(7), !.
 
@@ -441,9 +441,9 @@ game_over :-
 instrukcje :- 
         write("Dostepne komendy:"), nl,
         write("instrukcje - wyswietla ową wiadomość."), nl,
-        write("usiądz(X) - usiądziesz w wybranym miejscu (DALEJ, albo BLIŻEJ)."), nl,
+        write("usiądź(X) - usiądziesz w wybranym miejscu (DALEJ, albo BLIŻEJ)."), nl,
         write("pokaż(X) - pokazujesz przedmiot ze swojego ekwipunku"), nl,
-        write("potwierdz - czasem szkoda słów na wyrażanie, że się rozumie - kiwnięcie głową wystarczy."), nl,
+        write("potwierdź - czasem szkoda słów na wyrażanie, że się rozumie - kiwnięcie głową wystarczy."), nl,
         write("zaprzecz - nie musisz się zawsze ze wszystkimi zgadzać - czasem możesz wyrazić swoje odmienne zdanie"), nl,
         write('przedstaw_się - Imię ma moc - warto wiedzieć, kiedy go użyć. Lepiej, żeby twoi wrogowie nie wiedzieli jak się nazywasz. '), nl,
         write('cierpliwość_velerada - Pokaże ci, ile razy możesz się pomylić, zanim Velerad straci cierpliwość. '), nl,

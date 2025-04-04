@@ -39,6 +39,7 @@ a :-
 ksieżyca, ludzie ginęli zawsze. Ale wychodzi tylko podczas pełni, a i to nie kazdej. '), nl,
     write('- Czy był chociaż jeden wypadek ataku za dnia?'), nl,
     write('- Nie. Za dnia nie. '), nl,
+    ending(ab), !,
     gen_options, !.
 
 a :-
@@ -98,6 +99,7 @@ sie o tym duzo.'),
 stwierdzenie padlo. Mialo to byc proste, wrecz nie wymagajace zdolnosci magicznych, i jak
 zrozumialem, wystarczylo, aby ktos spedzil noc, od zachodu slonca do trzecich kurów, w
 podziemiu, przy sarkofagu. '),nl,
+    ending(ab), !,
     gen_options, !.
 
 
@@ -165,7 +167,21 @@ bo przy królu się nie odważasz!'),nl,
 wybuch wielmoży. '),nl,
     write('- Tak, na samym początku, 6 lat temu. Rzuciła się na dwóch żołnierzy stojących na warcie przy krypcie. Jeden z nich
 przeżył. Trudno będzie nam dzisiaj powiedzieć gdzie jest, tak dawno to było.'), nl,
-    write('- No i później, dużo później, był jeszcze ten młynarz, którego napadła pod miastem. '),nl,
+    write('- No i później, dużo później, był jeszcze ten młynarz, którego napadła pod miastem. '),
+    ending(c).
+
+ending(c) :-
+    powinienem_sprawdzic(_),
+    write('Jeśli chcesz, może uda nam się załatwić tobie spotkanie z nim.')
+
+ending(ab) :-
+    powinienem_sprawdzic(_).
+
+ending(_) :-
+    ending.
+
+
+ending :-
     nl, write("============================================================================="), nl,
     write('2 dni po rozmowie z Ostritem i Segelinem w końcu przyprowadzono młynarza do pokoju, gdzie zakwaterowano Wiedźmina.
 Rozmowa z nim nic nie dała. Był przerażony, cały czas bełkotał i jąkał się. Więcej powiedziały mu jego blizny. 
@@ -183,7 +199,7 @@ więc nawet grosza nie weźmie. '), nl,
 wierzę ci. Jeśli mi obiecasz, że zrobisz wszystko, co w twojej mocy, żeby ją odczarować, puszczę cię wolno, jeżeli ona nie przeżyje. Obiecasz mi?"),nl,
     write('     Wybierz opcje:'),nl,
     write('     a. tak.'),nl,
-    write('     b. skłam.'), nl,
+    write('     b. skłam.'), nl.
 
 
 
