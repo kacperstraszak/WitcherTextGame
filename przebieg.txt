@@ -1,0 +1,708 @@
+swipl -s Witcher.pl -g start
+Witaj w grze "Wiedźmin"!
+ROZDZIAŁ I.
+
+Dostępne komendy:
+----------------------------------------------------------
+a.             =       wybór opcji a
+b.             =       wybór opcji b
+c.             =       wybór opcji c
+pomoc./p.      =       wyświetl dostępne komendy
+stan./st.      =       Poznaj stan swojego zdrowia i złota
+halt.          =       zakończ grę
+----------------------------------------------------------
+Jest późne popołudnie, kramy powroźników i rymarzy juz zamkniete, a uliczka pusta.
+W powietrzu unosi się zapach gotowanej kapusty i smoły, mieszając się z ostrą wonią rynsztoków.
+Cienie wieczoru już pełzną po murach, a w oddali widać pierwszych strażników rozpoczynających wieczorny obchód. Ich ciężkie buty stukają o bruk.
+Stoisz przed Bramą Powroźniczą, gdzie ostatnie promienie słońca barwią kamienie na kolor starego złota. Przed tobą dwie karczmy:
+----------------------------------------------------------------------------
+a) Idź do "Starego Narakortu", gdzie światła migocą przez zabrudzone szyby, a gwar pijackich rozmów miesza się z brzękiem kufli.
+b) Idź do "Pod Lisem", jest to nisko sklepiona, brudna budowla z wywieszką w kształcie rudego lisa, przed którą dwóch podejrzanych typów w cieniu wymienia szeptem jakieś informacje.
+?- a.
+Zza uchylonych drzwi Narakortu dobiega ochrypły śpiew: "Oj, nie chciejcie wiedźmina w swym domu..."
+Hazardziści przy barze rzucają kośćmi. Jeden zauważa twoje medaliony:
+"Rivski, co nie? Masz ochotę postawić monetę?"
+----------------------------------------------------------------------------
+a) Najpierw wytłumacz mi zasady gry.
+b) Zacznij grę (1 moneta).
+c) Wyjdź.
+true.
+
+?- a.
+"Hah, nowicjusz co?" - szczerzy zęby hazardzista. "Zasady są proste jak młot krasnoluda: "
+1. Każdy rzuca trzema kośćmi (suma 3-18)
+2. Najpierw stawiasz 1 monetę
+3. Możesz pasować i stracić tę monetę jeśli myślisz, że przegrasz
+4. Albo dokładać 1 monetę i rzucać ponownie trzema kośćmi
+5. Jeśli twoja suma z wszystkich rzutów będzie większa, dostaniesz wszystkie położone monety"
+"No to jak, pogrywamy, czyś stchórzył jak redański żołdak przed bitwą?"
+----------------------------------------------------------------------------
+Zza uchylonych drzwi Narakortu dobiega ochrypły śpiew: "Oj, nie chciejcie wiedźmina w swym domu..."
+Hazardziści przy barze rzucają kośćmi. Jeden zauważa twoje medaliony:
+"Rivski, co nie? Masz ochotę postawić monetę?"
+----------------------------------------------------------------------------
+a) Najpierw wytłumacz mi zasady gry.
+b) Zacznij grę (1 moneta).
+c) Wyjdź.
+true.
+
+?- b.
+Wpłaciłeś monety. Zostało ci: 14
+Twój rzut: 3 + 3 + 3 = 9
+Rzut banku:  2 + 3 + 3 = 8
+"Co, niepewny swoich rzutów? Może jednak zostawisz kości prawdziwym graczom?" - szczerzy zęby w szyderczym uśmiechu
+----------------------------------------------------------------------------
+a) Graj dalej (dodatkowa 1 moneta).
+b) Pasuj (strać 1 monetę).
+true.
+
+?- a.
+Wpłaciłeś monety. Zostało ci: 13
+Twój drugi rzut: 1 + 3 + 5
+Łącznie: 18
+Rzut banku:  2 + 2 + 4
+Łącznie: 16
+Wygrałeś! Teraz masz: 17
+"Do diabła z Caingorn! Jakim cudem ciągle wygrywasz, wiedźminie?!" - hazardzista spluwa pod stół, nie kryjąc irytacji.
+----------------------------------------------------------------------------
+Zza uchylonych drzwi Narakortu dobiega ochrypły śpiew: "Oj, nie chciejcie wiedźmina w swym domu..."
+Hazardziści przy barze rzucają kośćmi. Jeden zauważa twoje medaliony:
+"Rivski, co nie? Masz ochotę postawić monetę?"
+----------------------------------------------------------------------------
+a) Najpierw wytłumacz mi zasady gry.
+b) Zacznij grę (1 moneta).
+c) Wyjdź.
+true.
+
+?- b.
+Wpłaciłeś monety. Zostało ci: 16
+Twój rzut: 3 + 3 + 3 = 9
+Rzut banku:  3 + 2 + 1 = 6
+"Co, niepewny swoich rzutów? Może jednak zostawisz kości prawdziwym graczom?" - szczerzy zęby w szyderczym uśmiechu
+----------------------------------------------------------------------------
+a) Graj dalej (dodatkowa 1 moneta).
+b) Pasuj (strać 1 monetę).
+true.
+
+?- a.
+Wpłaciłeś monety. Zostało ci: 15
+Twój drugi rzut: 6 + 2 + 1
+Łącznie: 18
+Rzut banku:  2 + 2 + 2
+Łącznie: 12
+Wygrałeś! Teraz masz: 19
+"Do diabła z Caingorn! Jakim cudem ciągle wygrywasz, wiedźminie?!" - hazardzista spluwa pod stół, nie kryjąc irytacji.
+----------------------------------------------------------------------------
+Zza uchylonych drzwi Narakortu dobiega ochrypły śpiew: "Oj, nie chciejcie wiedźmina w swym domu..."
+Hazardziści przy barze rzucają kośćmi. Jeden zauważa twoje medaliony:
+"Rivski, co nie? Masz ochotę postawić monetę?"
+----------------------------------------------------------------------------
+a) Najpierw wytłumacz mi zasady gry.
+b) Zacznij grę (1 moneta).
+c) Wyjdź.
+true.
+
+?- b.
+Wpłaciłeś monety. Zostało ci: 18
+Twój rzut: 3 + 1 + 1 = 5
+Rzut banku:  2 + 2 + 1 = 5
+"Co, niepewny swoich rzutów? Może jednak zostawisz kości prawdziwym graczom?" - szczerzy zęby w szyderczym uśmiechu
+----------------------------------------------------------------------------
+a) Graj dalej (dodatkowa 1 moneta).
+b) Pasuj (strać 1 monetę).
+true.
+
+?- b.
+Pasujesz. Tracisz swoją monetę.
+Zza uchylonych drzwi Narakortu dobiega ochrypły śpiew: "Oj, nie chciejcie wiedźmina w swym domu..."
+Hazardziści przy barze rzucają kośćmi. Jeden zauważa twoje medaliony:
+"Rivski, co nie? Masz ochotę postawić monetę?"
+----------------------------------------------------------------------------
+a) Najpierw wytłumacz mi zasady gry.
+b) Zacznij grę (1 moneta).
+c) Wyjdź.
+true.
+
+?- b.
+Wpłaciłeś monety. Zostało ci: 17
+Twój rzut: 2 + 2 + 5 = 9
+Rzut banku:  4 + 2 + 4 = 10
+"Co, niepewny swoich rzutów? Może jednak zostawisz kości prawdziwym graczom?" - szczerzy zęby w szyderczym uśmiechu
+----------------------------------------------------------------------------
+a) Graj dalej (dodatkowa 1 moneta).
+b) Pasuj (strać 1 monetę).
+true.
+
+?- b.
+Pasujesz. Tracisz swoją monetę.
+Zza uchylonych drzwi Narakortu dobiega ochrypły śpiew: "Oj, nie chciejcie wiedźmina w swym domu..."
+Hazardziści przy barze rzucają kośćmi. Jeden zauważa twoje medaliony:
+"Rivski, co nie? Masz ochotę postawić monetę?"
+----------------------------------------------------------------------------
+a) Najpierw wytłumacz mi zasady gry.
+b) Zacznij grę (1 moneta).
+c) Wyjdź.
+true.
+
+?- b.
+Wpłaciłeś monety. Zostało ci: 16
+Twój rzut: 6 + 2 + 6 = 14
+Rzut banku:  1 + 1 + 4 = 6
+"Co, niepewny swoich rzutów? Może jednak zostawisz kości prawdziwym graczom?" - szczerzy zęby w szyderczym uśmiechu
+----------------------------------------------------------------------------
+a) Graj dalej (dodatkowa 1 moneta).
+b) Pasuj (strać 1 monetę).
+true.
+
+?- a.
+Wpłaciłeś monety. Zostało ci: 15
+Twój drugi rzut: 4 + 3 + 6
+Łącznie: 27
+Rzut banku:  4 + 3 + 4
+Łącznie: 17
+Wygrałeś! Teraz masz: 19
+"Do diabła z Caingorn! Jakim cudem ciągle wygrywasz, wiedźminie?!" - hazardzista spluwa pod stół, nie kryjąc irytacji.
+----------------------------------------------------------------------------
+Zza uchylonych drzwi Narakortu dobiega ochrypły śpiew: "Oj, nie chciejcie wiedźmina w swym domu..."
+Hazardziści przy barze rzucają kośćmi. Jeden zauważa twoje medaliony:
+"Rivski, co nie? Masz ochotę postawić monetę?"
+----------------------------------------------------------------------------
+a) Najpierw wytłumacz mi zasady gry.
+b) Zacznij grę (1 moneta).
+c) Wyjdź.
+true.
+
+?- b.
+Wpłaciłeś monety. Zostało ci: 18
+Twój rzut: 4 + 5 + 6 = 15
+Rzut banku:  3 + 1 + 4 = 8
+"Co, niepewny swoich rzutów? Może jednak zostawisz kości prawdziwym graczom?" - szczerzy zęby w szyderczym uśmiechu
+----------------------------------------------------------------------------
+a) Graj dalej (dodatkowa 1 moneta).
+b) Pasuj (strać 1 monetę).
+true.
+
+?- a.
+Wpłaciłeś monety. Zostało ci: 17
+Twój drugi rzut: 4 + 6 + 3
+Łącznie: 28
+Rzut banku:  1 + 4 + 4
+Łącznie: 17
+Wygrałeś! Teraz masz: 21
+"Do diabła z Caingorn! Jakim cudem ciągle wygrywasz, wiedźminie?!" - hazardzista spluwa pod stół, nie kryjąc irytacji.
+----------------------------------------------------------------------------
+Zza uchylonych drzwi Narakortu dobiega ochrypły śpiew: "Oj, nie chciejcie wiedźmina w swym domu..."
+Hazardziści przy barze rzucają kośćmi. Jeden zauważa twoje medaliony:
+"Rivski, co nie? Masz ochotę postawić monetę?"
+----------------------------------------------------------------------------
+a) Najpierw wytłumacz mi zasady gry.
+b) Zacznij grę (1 moneta).
+c) Wyjdź.
+true.
+
+?- b.
+Wpłaciłeś monety. Zostało ci: 20
+Twój rzut: 4 + 2 + 5 = 11
+Rzut banku:  4 + 4 + 2 = 10
+"Co, niepewny swoich rzutów? Może jednak zostawisz kości prawdziwym graczom?" - szczerzy zęby w szyderczym uśmiechu
+----------------------------------------------------------------------------
+a) Graj dalej (dodatkowa 1 moneta).
+b) Pasuj (strać 1 monetę).
+true.
+
+?- a.
+Wpłaciłeś monety. Zostało ci: 19
+Twój drugi rzut: 1 + 4 + 3
+Łącznie: 19
+Rzut banku:  4 + 1 + 4
+Łącznie: 19
+Wygrałeś! Teraz masz: 23
+"Do diabła z Caingorn! Jakim cudem ciągle wygrywasz, wiedźminie?!" - hazardzista spluwa pod stół, nie kryjąc irytacji.
+----------------------------------------------------------------------------
+Zza uchylonych drzwi Narakortu dobiega ochrypły śpiew: "Oj, nie chciejcie wiedźmina w swym domu..."
+Hazardziści przy barze rzucają kośćmi. Jeden zauważa twoje medaliony:
+"Rivski, co nie? Masz ochotę postawić monetę?"
+----------------------------------------------------------------------------
+a) Najpierw wytłumacz mi zasady gry.
+b) Zacznij grę (1 moneta).
+c) Wyjdź.
+true.
+
+?- c.
+Stoisz przed Bramą Powroźniczą, gdzie ostatnie promienie słońca barwią kamienie na kolor starego złota. Przed tobą dwie karczmy:
+----------------------------------------------------------------------------
+a) Idź do "Starego Narakortu", gdzie światła migocą przez zabrudzone szyby, a gwar pijackich rozmów miesza się z brzękiem kufli.
+b) Idź do "Pod Lisem", jest to nisko sklepiona, brudna budowla z wywieszką w kształcie rudego lisa, przed którą dwóch podejrzanych typów w cieniu wymienia szeptem jakieś informacje.
+true.
+
+?- b.
+Z "Pod Lisem" wydobywa się mdły zapach zepsutego piwa i czegoś jeszcze... czego nie chcesz rozpoznawać. Karczmarz oskarża cię wzrokiem:
+a) "Piwo" (2 monety) - w półmroku lokalu karczmarz przeciera brudne gliniane kufle rękawem.
+b) "Nocleg" (20 monet) - wskazuje kciukiem na schody. Pokój pod dachem. Łóżko ma tylko pluskwy, ale za to ściany - świeże ślady krwi poprzedniego lokatora. "Targować się nie będę."
+c) Wyjdź.
+true.
+
+?- a.
+Wpłaciłeś monety. Zostało ci: 21
+Z "Pod Lisem" wydobywa się mdły zapach zepsutego piwa i czegoś jeszcze... czego nie chcesz rozpoznawać. Karczmarz oskarża cię wzrokiem:
+a) "Piwo" (2 monety) - w półmroku lokalu karczmarz przeciera brudne gliniane kufle rękawem.
+b) "Nocleg" (20 monet) - wskazuje kciukiem na schody. Pokój pod dachem. Łóżko ma tylko pluskwy, ale za to ściany - świeże ślady krwi poprzedniego lokatora. "Targować się nie będę."
+c) Wyjdź.
+true.
+
+?- a.
+"Dopiero ci nalałem, uspokój sie pijaczyno!"
+true.
+
+?- b.
+Wpłaciłeś monety. Zostało ci: 1
+Gdy sięgasz po kufel, ospowaty drągal wstaje z ławy. "Wiedźmińskie ścierwo! Za mojego brata!"
+Masz 5 sekund na decyzję! Wpisz "kufel." aby rzucić kuflem w drągala:
+|: kufel.
+Z błyskawiczną szybkością rozbijasz kufel na głowie drągala!
+"Ała, zaraza!" - krzyczy, osuwając się na podłogę. Jego kumpel cofa się o krok.
+
+--- Walka ---
+Twoje zdrowie: 50
+Kumpel: 20/20 HP
+a) Szybki atak (100% trafienia, 8-12 obrażeń)
+b) Mocny cios (75% trafienia, 15-25 obrażeń)
+c) Unik (80% szans na uniknięcie ataku przeciwnika)
+true.
+
+?- b.
+Zadajesz 24 obrażeń kumplowi!
+"Matko..." - kumpel osuwa się na kolana i pada.
+Mocny cios trafia celnie!
+
+Kumpel jeszcze próbował wstać, wybełkotał coś przez zakrwawione zęby, ale ostrze ponownie przecisnęło się przez powietrze. I wtedy zamilkł.
+
+W karczmie zapanowała cisza. Tylko w kącie ktoś łkał cicho, ktoś inny wymiotował za beczką po kapuście.
+Karczmarz, blady jak płótno, osunął się na kolana. Nikt nie odważył się spojrzeć ci w oczy.
+
+Wtedy drzwi zaskrzypiały. Do środka wpadli strażnicy. Na ich twarzach nie było już buty – tylko strach i napięcie.
+Na widok trupów sięgneli po broń, ale ty już stałeś w miejscu, z opuszczonym mieczem.
+"Rzuć to, zbóju! Pójdziesz z nami!" - Krzyknął strażnik - "Leć po ludzi, Treska! Trzeba go unieruchomić."
+
+Wyciągasz lewą rękę i kreślisz w powietrzu szybki znak. Powietrze gęstnieje. Strażnicy cofają się instynktownie, jak psy przerażone burzą.
+Wtedy mówisz:
+"Nie trzeba. Sam pójdę."
+Głos twój brzmi jak szczęk stali.
+
+Strażnicy nie odpowiadają. Kiwają tylko głowami, jak dzieci. Wychodzą pierwsi, ty ruszasz za nimi, chowając miecz do pochwy.
+Za twoimi plecami – milczenie, krew i oczy, które już nigdy nie spojrzą na świat tak samo.
+
+KONIEC ROZDZIAŁU I.
+
+----------------------------------------------------------------------------------------------------.
+
+ROZDZIAŁ II.
+
+Strażnicy prowadzą cię przed Velerada, grododzierżcę Wyzimy. W karczmie straciłeś ostrożność.
+Tutaj nie możesz popełnić tego samego błędu. Velerad da ci tylko 3 szanse, zanim kompletnie wyprowadzisz go z równowagi.
+
+===============================================================================================
+Dostepne komendy:
+         instrukcje - wyswietla ową wiadomość.
+         usiądź(X) - usiądziesz w wybranym miejscu (DALEJ, albo BLIŻEJ).
+         pokaż(X) - pokazujesz przedmiot ze swojego ekwipunku
+         potwierdź - czasem szkoda słów na wyrażanie, że się rozumie - kiwnięcie głową wystarczy.
+         zaprzecz - nie musisz się zawsze ze wszystkimi zgadzać - czasem możesz wyrazić swoje odmienne zdanie
+         przedstaw_się - Imię ma moc - warto wiedzieć, kiedy go użyć. Lepiej, żeby twoi wrogowie nie wiedzieli jak się nazywasz.
+         cierpliwość_velerada - Pokaże ci, ile razy możesz się pomylić, zanim Velerad straci cierpliwość.
+         ekwipunek - wyświetla przedmioty, które masz przy sobie.
+===============================================================================================
+
+
+Velerad, podrapał się w podbródek, zastanowił się. Nie usmiechało mu się pozostanie sam na sam z tobą.
+- Wyjdźcie - rozkazał strażnikom w końcu. Nie przeszukali cię dokładnie - zabrali całą broń, owszem, ale wciąż masz swój wiedźmiński MEDALION, potwierdzający twoją tożsamość zawodowego łowcy potworów oraz OGŁOSZENIE z rozstajów, które cię sprowadziło do tego miasta. Mogą być przydatne w tej rozmowie.
+- A ty siadaj. Nie, nie tu. Tam dalej, jeśli wola.
+Twój wyglad i zachowanie w karczmie dawało mu powodów, żeby się ciebie bać. Lepiej robić, co każe.
+Możesz usiąść BLIŻEJ lub DALEJ od niego.
+
+true.
+
+?- usiądź(bliżej).
+Velerad skrzywił się, ale nic nie powiedział. Podniósł tylko ciężki buzdygan leżący na stole.
+
+Nie jestem pewien, czy to był dobry pomysł. Velerad nie jest zadowolony. Zostały ci jeszcze dwie szanse.
+
+- Ja jestem Velerad, grododzierżca Wyzimy. Co mi masz do powiedzenia, mości rozbójniku, zanim pojdziesz do lochu? Trzech zabitych, proba rzucenia uroku, niezle, calkiem niezle. Za takie rzeczy u nas w Wyzimie wbija się na pal. Ale ze mnie sprawiedliwy człek, wyslucham cie przedtem. Mów.
+To dobry moment, żeby pokazać to ogłoszenie
+true.
+
+?- cierpliwość_velerada.
+2
+true.
+
+?- pokaż(ogłoszenie).
+Wiedźmin rozpina kubrak, wydobywasz spod niego zwitek białej koziej skóry. Dobyte ogłoszenie kładzie na stole przed Veleradem
+- Na rozstajach, po karczmach przybijacie - mówi cicho. - Prawda to, co napisane?
+- A - mruknął Velerad, patrząc na wytrawione na skórze runy. - To taka sprawa. Że też od razu się nie domyślilem. Ano, prawda, najprawdziwsza. Podpisane jest: Foltest, król, pan Temerii, Pontaru i Mahakamu. Znaczy, prawda. Ale orędzie orędziem, a prawo prawem. Ja tu, w Wyzimie, prawa pilnuje i porządku! Ludzi mordować nie pozwolę! Zrozumiałeś?
+true.
+
+?- potwierdź.
+Kiwa głową na znak, że zrozumiał. Velerad sapnął gniewnie.
+Medalion wiedźmiński masz?
+true.
+
+?- pokaż(medalion).
+Znów sięgasz w rozcięcie kaftana, wygrzebujesz okrągły medalion na srebrnym łancuszku. Na medalionie wyobrażony jest łeb wilka z wyszczerzonymi kłami.
+- Imię jakies masz? Może być byle jakie, nie pytam z ciekawości, tylko dla ułatwienia rozmowy.
+true.
+
+?- przedstaw_się.
+- Nazywam się Geralt.
+- Może i byc Geralt. Z Rivii, jak wnoszę z wymowy?
+- Z Rivii.
+
+- Tak. Wiesz co, Geralt? Z tym - Velerad klepnął w orędzie otwartą dłonią - z tym daj sobie spokój. To poważna sprawa. Wielu już próbowało. To, bracie, nie to samo, co paru obwiesiów pochlastać.
+- Wiem. To mój fach, grododzierżco. Napisane jest: trzy tysiace orenów nagrody.
+- Trzy tysiące - Velerad wydał wargi. Z królestwem w tym stanie nagroda wydawała się za duża, nawet na krolewską sakwę.
+- Co za czasy - westchnął grododzierżca. - Co za parszywe czasy! Jeszcze dwadzieścia lat temu, kto by pomyślał, nawet po pijanemu, że takie profesje bedą? Wiedzmini! Wędrowni zabójcy bazyliszków! Domokrążni pogromcy smoków i utopców! Geralt? W twoim cechu piwo wolno pić?
+true.
+
+?- potwierdź.
+- Pewnie.
+Velerad klasnął w dłonie.
+- Piwa! - zawolal.
+
+Velerad już wie, kim jest Geralt, i czego szuka w Wyzimie. Z jakiegoś powodu grododzierżca mu współczuje. 
+=============================================================================
+Piwo, zimne i pieniste, przyniosło Veleradowi trochę ulgi. Wszelki strach, który odczuwał wobec Geralta teraz zniknął, a piwo dodatkowo coraz bardziej rozwiązywało mu język.
+- Ach Geralt, Geralt.. - mówił, pochylając się lekko nad stołem, bardziej ze smutku i zmęczenia, niż przez piwo uderzające mu do głowy. - Gdzież to ten świat zmierza? Gdzie się nie obrócisz, z całego królestwa nabiegają wszelakie historie o potworach, klątwach i choróbskach, co szkoda opisywać. No i jeszcze to do kompletu! - postukał w ogłoszenie, wciąż leżące na stole. - Strzyga! U nas w Wyzimie!
+
+     Teraz przyszła pora, abyś zebrał informacje o zleceniu. Każdy detal Geraltowi się przyda, więc upewnij się, że niczego nie przegapiłeś, zanim udasz się walczyć ze strzygą.
+     a. "To król wydał to zlecenie. Więcej dowiem się od niego."
+     b. "Szczegóły, Velerad."
+     c. "Czy jacyś inni wiedźmini podejmowali się zlecenia?"
+true.
+
+?- b.
+- To królewskie orędzie, grododzierżco. Znacie szczegóły?
+- Uparłeś się. Jak chcesz. Słuchaj - Velerad popił piwa, sciszył głos - Nasz miłościwy Foltest jeszcze jako królewicz, za rządów starego Medella, pokazywał nam, co potrafi, a potrafił wiele. Nas wszystkich jednak zaskoczył, kiedy swojej własnej rodzonej siostrze Addzie zrobił dziecko. Wywołało to niemały kryzys polityczny, jako iż oboje wcześniej mogli zawrzeć śluby wzmacniające Temerię, jednak Adda była zruinowana, a Foltest, się okazało, świata za nią nie widział. W końcu Adda urodziła coś tak szpetnego, że jedna położnawyskoczyła oknem z wieży i zabiła się, a druga dostała pomieszania zmysłów i do dzisiaj jest kołowata. Podobno to była dziewczynka. Na szczęście długo nie pożyła. Adda zresztą też. I tutaj Foltest znów się wykazał, bo zamiast spalić bękarta, razem z jej matką pochował ją w pałacowej krypcie.
+     a. "To król wydał to zlecenie. Więcej dowiem się od niego."
+     c. "Czy jacyś inni wiedźmini podejmowali się zlecenia?"
+     b. "Nikt nie próbował wezwać jakiegoś czarodzieja?"
+true.
+
+?- c.
+- A wiedźmini? Próbowali?
+- Było kilku, a jakże. Najczęściej, kiedy usłyszeli, że strzyge trzeba odczarować, a nie zabić,wzruszali ramionami i odjeżdzali. Dlatego tez znacznie wzrósł mój szacunek dla wiedzminów, Geralt. No a potem przyjechał jeden, młodszy był od ciebie, imienia nie pamiętam, o ile je w ogóle podał. Ten spróbował.
+- No i?
+- Zębata królewna rozwłóczyla jego flaki na sporej odległości. Z pół strzelenia z łuku.
+- To wszyscy?
+- Był jeszcze jeden.  - Velerad zamilkł, jakby jednak powiedział coś, czego nie powinien.
+     a. "To król wydał to zlecenie. Więcej dowiem się od niego."
+     b. "Nikt nie próbował wezwać jakiegoś czarodzieja?"
+     c. "Co zrobił ten kolejny wiedźmin?"
+true.
+
+?- b.
+- Należało wezwać kogoś z Wiedzących.
+- Może i trzeba było. W każdym razie nie odczuwaliśmy potrzeby przez 7 lat, kiedy to pewnej pełni niemowlak wyszedł z sarkofagu i zaatakował pałac. Bestia podrosła w trumnie, i to nieźle, a i zęby wyrosły jej jak się patrzy. Szkoda, że nie widziałeś trupów. W każdym razie po tym Foltest zmienił siedzibę na nowy pałac, stary stoi zupełnie opuszczony, nie licząc strzygi, oraz ściągnął do nas całą gromadę czarodziejów - ile oni jazgotu narobili.Tyle pomysłów było, żeby spalić strzygę wraz z pałacem, ponadziewać ją osinowymi kołkami kiedy odpoczywała w dzień, ale był ten jeden błazen, co oświadczył Foltestowi, że to takie czary można odczynić spędzając noc w krypcie i zwrócić królowi córeczkę, a on uczepił się tego pomysłu i już nie było mowy o zabijaniu zębatej królewny.
+     a. "To król wydał to zlecenie. Więcej dowiem się od niego."
+     c. "Co zrobił ten kolejny wiedźmin?"
+true.
+
+?- c.
+- Jeszcze jeden wiedźmin?
+-Eh.. Tak, był jeszcze jeden. Z poczatku, gdy mu Foltest zagrozil
+szubienica, jeżeli zabije lub okaleczy strzyge, roześmiał sie tylko i zaczął sie pakować. No, ale
+potem podjął się zadania. Widzisz, Geralt, jest tu w Wyzimie paru rozumnych ludzi, nawet na
+wysokich stanowiskach, którym cała ta sprawa obrzydła. Ponoć przekonali wiedźmina, żeby załatwił sprawę bez czarów
+i zatłukł strzygę, a całość wytłumaczyłoby się jako wypadek przy pracy. Król odesłałby go z niczym, ale za to możni
+panowie podzieliliby się kiesą. Ostatecznie nic takiego się nie stało, wiedźmin zwiał gdy zobaczył pewnej nocy
+naszą strzygę w akcji.
+     a. "To król wydał to zlecenie. Więcej dowiem się od niego."
+     c. "Ktoś oferował pieniądze za zabicie strzygi wbrew woli króla?"
+true.
+
+?- c.
+- Rozumni ludzie zapewne mają jeszcze te kiesę przy sobie.
+- Ano pewno mają. Plotki mówią że to będzie jakieś tysiąc, choć takie plotki mają swój zwyczaj wyolbrzymiać.
+- Mało. Zwłaszcza, jak na to, że król daje trzy tysiące.
+     a. "To król wydał to zlecenie. Więcej dowiem się od niego."
+true.
+
+?- a.
+- Do pałacu tego nowego, którędy?
+- Spokojnie, zaprowadzę cię. Tylko Geralt: ostrożnie w tym pałacu, bacz na słowa, zwłaszcza przy królu. Segelin może ci poradzić,abyś nie używał słowa "strzyga", tylko "królewna". Podobno kiedyś spotkał go za to gniew króla.
+
+=============================================================================
+Foltest był szczupły, miał ładną - za ładną - twarz. Nie miał jeszcze czterdziestki. Siedział przy kominku, po obu stronach mając swoich zaufanych doradców - OSTRITA, oraz SEGELINA- Ach, a więc to jest ten wiedźmin. - Powiedział król, kiedy Geralt zbliżył się do światła. - Włosy siwe jak twoje, Segelin, a jednak wygląda na młodszego niż my wszyscy. Mam nadzieję, że jednak masz jakieś doświadczenie.
+- Trochę mam. - odpowiadaż sucho.
+- Ze strzygami też?
+- Też.
+- A więc dobrze. Zostawię cię teraz z moimi doradcami, poinformują cię o tym, o czym Velerad nie był w stanie. Mnie wzywają inne sprawy
+Król wychodzi, a wy siadacie do przedyskutowania sprawy.
+     a. "Czy strzyga zawsze poluje w nocy?"
+     c. "Czy przeżył jakiś świadek ataku strzygi?
+     b. "Czy czarodzieje byli zgodni co do zdjęcia klątwy?"
+true.
+
+?- a.
+- Czy ataki na ludzi zdarzają sie tylko podczas pełni?
+- Tak - odrzekł Segelin. - Jeżeli napada poza starym pałacem. W pałacu, niezaleznie od fazy
+ksieżyca, ludzie ginęli zawsze. Ale wychodzi tylko podczas pełni, a i to nie kazdej.
+- Czy był chociaż jeden wypadek ataku za dnia?
+- Nie. Za dnia nie.
+     c. "Czy przeżył jakiś świadek ataku strzygi?
+     b. "Czy czarodzieje byli zgodni co do zdjęcia klątwy?"
+true.
+
+?- b.
+- Czy wsród Wiedzacych byl ktos znany? Slawny?
+- Byli tacy i wówczas, i pózniej. Nie pamietam imion... A wy, panie Ostrit?
+- Nie pamietam - rzekl wielmoza. - Ale wiem, ze niektórzy cieszyli sie slawa i uznaniem. Mówilo
+sie o tym duzo.- Czy byli zgodni co do tego, ze zaklecie mozna zdjac?
+- Byli dalecy od zgody - usmiechnal sie Segelin. - W kazdym przedmiocie. Ale takie
+stwierdzenie padlo. Mialo to byc proste, wrecz nie wymagajace zdolnosci magicznych, i jak
+zrozumialem, wystarczylo, aby ktos spedzil noc, od zachodu slonca do trzecich kurów, w
+podziemiu, przy sarkofagu.
+     c. "Czy przeżył jakiś świadek ataku strzygi?
+true.
+
+?- c.
+- Zawsze pożera ofiary?
+- Niech cię, Geralt, zaraz wieczerza będzie. Tfu! Pożera, nadgryza, zostawia, róznie, zależnie od
+humoru zapewne. Jednemu tylko głowe odgryzla, paru wybebeszyła, a paru ogryzła na czysto, do
+goła, można by rzec. Taka jej mać!
+- Uważaj, Velerad - syknął Ostrit. - O strzydze gadaj, co chcesz, ale Addy nie obrażaj przy mnie,
+bo przy królu się nie odważasz!
+ - Czy był ktoś, kogo zaatakowala, a przeżył? - pytasz, pozornie nie zwracając uwagi na
+wybuch wielmoży.
+- Tak, na samym początku, 6 lat temu. Rzuciła się na dwóch żołnierzy stojących na warcie przy krypcie. Jeden z nich
+przeżył. Trudno będzie nam dzisiaj powiedzieć gdzie jest, tak dawno to było.
+- No i później, dużo później, był jeszcze ten młynarz, którego napadła pod miastem.
+=============================================================================
+2 dni po rozmowie z Ostritem i Segelinem w końcu przyprowadzono młynarza do pokoju, gdzie zakwaterowano Wiedźmina.
+Rozmowa z nim nic nie dała. Był przerażony, cały czas bełkotał i jąkał się. Więcej powiedziały mu jego blizny.
+Strzyga miała naprawdę szeroki rozstaw szczęk i ostre zęby i pazury. Kiedy młynarza wyprowadzono, do pokoju wszedł Foltest.
+- Siadaj, wizyta nieoficjalna. - rzekł król na wejściu. - No, to jak wygląda sytuacja, mistrzu wiedźminie?
+- Do pełni cztery dni. Wtedy będzie można odczynić klątwę, jeśli spędzi się noc w krypcie, a trzeci kur zaskoczy..
+królewnę poza sarkofagiem.
+- Strzygę, nazywajmy rzeczy po imieniu, królewną to ona będzie. Czyli sprawa wydaje się prosta.
+- To nie jest proste. Noc trzeba przeżyć, a jeszcze mogą wystąpić inne komplikacje. Są przypadki... beznadziejne.
+- Tak, rozumiem. Słysze takie rzeczy od niektórych - to beznadziejne, lepiej na wstępie bez ceregieli skończyć sprawę,
+królowi powiedzieć, że inaczej się nie dało. Król nie zapłaci, ale my zapłacimy. I tanio im to wyjdzie, bo król każe powiesić wiedźmina,
+więc nawet grosza nie weźmie.
+- Król bezwarunkowo każe ściąć wiedźmina?
+- Król nie wie. To jasne, że zabijesz ją, gdy się zrobi gorąco, czy mi się to podoba, czy nie. Bo inaczej ona ciebie zabije. Nie dopuszczę, jednak, aby zabito ją nie próbując uratować. Nie będę wiedział, co się tam wydarzy, ale
+wierzę ci. Jeśli mi obiecasz, że zrobisz wszystko, co w twojej mocy, żeby ją odczarować, puszczę cię wolno, jeżeli ona nie przeżyje. Obiecasz mi?
+     Wybierz opcje:
+     a. tak.
+     b. skłam.
+true.
+
+?- b.
+KONIEC ROZDZIAŁU II
+
+=============================================================================
+
+ROZDZIAŁ III.
+-Minęło kilka godzin-
+Wiedźmin gwałtowanie odwócił głowę. Jego sluch z łatwoscia wylowil z ciszy szelest kroków na zarosnietym pokrzywami dziedzincu.
+a) Wstań.
+true.
+
+?- a.
+Wiedźmin zbiegł na dół po schodach.
+Na dziedzincu bylo jeszcze na tyle jasno, by nadchodzacy czlowiek mógl zobaczyc twarz wiedzmina. Czlowiek - byl to Ostrit - cofnal sie gwaltownie, mimowolny grymas przerazenia i wstretu wykrzywil mu usta.
+a) Przestrasz go.
+b) Przywitaj się.
+c) Wytłumacz dlaczego tak wyglądasz.
+true.
+
+?- b.
+Cześć Ostrit!.
+Wygladasz, jakbys juz byl trupem, czarowniku - powiedzial Ostrit. - Pewnie ze strachu. Nie bój sie. Przynosze ci ulaskawienie
+a) Odpowiedz.
+b) Milcz.
+true.
+
+?- b.
+...
+Nie slyszysz, co powiedzialem, rivski znachorze?
+Jestes uratowany. I bogaty - Ostrit zwazyl w reku spora sakwe i rzucil ja pod nogi Geralta. - Tysiac orenów. Bierz to, wsiadaj na konia i wynos sie stad!
+a) Weź sakwę.
+b) Odpowiedz.
+c) Milcz.
+true.
+
+?- c.
+...
+Nie wytrzeszczaj na mnie oczu! - Ostrit podniósl glos.
+Latwiej bedzie usunac Foltesta z tronu, jezeli strzyga dokuczy ludziom jeszcze bardziej? Jezeli królewskie szalenstwo do cna obrzydnie i wielmozom, i pospólstwu, prawda? Jechalem do was przez Redanie, przez Novigrad. Wiele sie tam mówi o tym, ze niektórzy w Wyzimie wygladaja króla Vizimira jako wybawiciela i prawdziwego monarche. Ale mnie, panie Ostrit, nie obchodzi ani polityka, ani sukcesje tronów, ani przewroty palacowe. Ja jestem tu, aby wykonac prace. Nie slyszeliscie nigdy o poczuciu obowiazku i zwyklej uczciwosci? O etyce zawodowej?
+Uwazaj, do kogo mówisz, wlóczego! - krzyknal wsciekle Ostrit, kladac dlon na rekojesci miecza. - Dosc juz mam tego, nie przywyklem dyskutowac z byle kim! Patrzcie go, etyka, kodeksy, moralnosc?! Kto to mówi? Zbój, który ledwo przybyl, pomordowal ludzi? Precz stad, zanim plazem przez pysk przejade!
+a) Spróbuj go uspokoić bez broni.
+b) Rzuć znak.
+c) Uderz go mieczem.
+true.
+
+?- c.
+Wiedzmin nie myslal tracic sil na zaklecia, ani tym bardziej narazac srebrnej klingi na zetkniecie sie z brzeszczotem Ostrita. Znurkowal pod mlynkujacym ostrzem i nasada piesci, srebrnymi cwiekami mankietu uderzyl wielmoze w skron.
+Ostrit oprzytomnial rychlo, wodzil wkolo oczami w zupelnej ciemnosci. Spostrzegl, ze jest zwiazany. Geralta, który stal tuz obok, nie widzial. Ale zorientowal sie, gdzie jest, i zawyl, przeciagle, przerazliwie.
+Milcz - rzekl wiedzmin. - Bo przyciagniesz ja przed czasem.
+Ty przeklety morderco! Gdzie jestes? Rozwiaz mnie natychmiast, lajdaku! Bedziesz za to wisial, suczy synu!
+Milcz.
+Ostrit dyszal ciezko. "Zostawisz mnie jej na pozarcie! Zwiazanego?" - spytal juz ciszej, dorzucajac plugawe wyzwisko prawie szeptem.
+a) Powiedz że tak.
+b) Powiedz że nie.
+true.
+
+?- a.
+Tak.
+Wiedzminie?
+Tak?
+To prawda, ze chcialem obalic Foltesta. Nie ja jeden. Ale ja jeden pragnalem jego smierci, chcialem, by umarl w mekach, by oszalal, by zywcem zgnil. Wiesz, dlaczego?
+a) Powiedz mu żeby zamilkł.
+b) Słuchaj dalej.
+true.
+
+?- b.
+...
+Kochalem Adde. Królewska siostre. Królewska kochanke. Królewska dziewke. Kochalem ja... Uwierz mi, nie rzucalem zadnych uroków. Nie znam sie na zadnych czarach. Tylko raz w zlosci powiedzialem... Tylko raz. To jego matka, stara królowa. To na pewno ona. Nie mogla patrzec, ze on i Adda... To nie ja. Ja tylko raz, wiesz, próbowalem perswadowac, a Adda... Wiedzminie! Zamroczylo mnie i powiedzialem... Wiedzminie? To ja? Ja?
+a) Tak, to twoja wina.
+b) Nie, to nie twoja wina.
+c) To już nie ma znaczenia.
+true.
+
+?- b.
+Wiedzminie? Pólnoc blisko?; Blisko.
+Ostrit nie uslyszal zgrzytu odsuwanej plyty grobowca, ale wiedzmin tak. Pochylil sie i rozcial sztyletem wiezy wielmozy. Ostrit nie czekal na zadne slowa, zerwal sie, niezgrabnie pokustykal zdretwialy, pobiegl. Jego wzrok na tyle juz przyzwyczail sie do ciemnosci, ze widzial droge prowadzaca z glównej sali do wyjscia.
+Z hukiem wyskoczyla z podlogi plyta blokujaca wejscie do krypty. Geralt, przezornie ukryty za balustrada schodów, dostrzegl pokraczna postac strzygi, pedzaca zwinnie, szybko i nieomylnie w slad za oddalajacym sie tupotem butów Ostrita. Strzyga nie wydala z siebie najmniejszego dzwieku.      
+a) Krzyknij “Uważaj!”
+b) Oglądaj rozwój sytuacji.
+true.
+
+?- a.
+Wiedźmin krzyknął, ale na niewiele się to zdało.
+Potworny, rozedrgany, opetanczy wrzask rozdarl noc, wstrzasnal starymi murami i trwal, wznoszac sie i opadajac, wibrujac. Wiedzmin nie mógl dokladnie ocenic odleglosci - jego wyczulony sluch mylil - ale wiedzial, ze strzyga dopadla Ostrita szybko.
+Strzyga pożerała Ostrita. Wiedźmin poprawił zbroję i czekał. Uslyszal. Szla powoli, czlapiac po posadzce. A potem zobaczyl ja.
+Nieproporcjonalnie duza glowa osadzona na krótkiej szyi okolona byla splatana, wijaca sie aureola czerwonawych wlosów. Oczy swiecily w mroku jak dwa karbunkuly.
+Strzyga stala nieruchomo, wpatrzona w Geralta. Nagle otworzyla paszcze - jak gdyby chwalac sie rzedami bialych, spiczastych zebisk, po czym klapnela zuchwa z trzaskiem przypominajacym zamykanie skrzyni.
+a) Dobądź miecza
+b) Odskocz
+true.
+
+?- b.
+Geralt odskoczyl w bok, zawirowal w blyskawicznym piruecie, strzyga otarla sie o niego, tez zawirowala, tnac powietrze szponami.
+Strzyga zaatakowala, natychmiast, z pólobrotu, klapiac zebami tuz przed piersia Geralta.
+a) Odskocz
+b) Zamachnij mieczem
+true.
+
+?- a.
+Zwinny unik! Udaje ci się uniknąć ataku Strzygi.
+Tracisz 5 zdrowia. Pozostało ci 95 HP.
+Strzyga zaatakowala ponownie, natychmiast, z pólobrotu, klapiac zebami tuz przed piersia Geralta.
+a) Odskocz
+b) Zamachnij mieczem
+true.
+
+?- b.
+Atak nieudany...
+Wiedźmin próbuje uderzyc ja w bok glowy srebrnymi kolcami osadzonymi na wierzchniej stronie rekawicy, na knykciach.
+a) Spróbuj uderzyć
+true.
+
+?- a.
+Strzyga zaryczala potwornie, wypelniajac dworzyszcze dudniacym echem, przypadla do ziemi, zamarla i poczela wyc, glucho, zlowrogo, wsciekle. Wiedzmin usmiechnal sie zlosliwie. Pierwsza próba, tak jak liczyl, wypadla pomyslnie. Srebro bylo zabójcze dla strzygi, jak dla wiekszosci potworów powolanych do zycia przez czary. Istniala wiec szansa: bestia byla jak inne, a to moglo gwarantowac pomyslne odczarowanie, zas srebrny miecz, ostatecznosc, mógl gwarantowac mu zycie.
+Zadajesz 100 obrażeń. Strzydze pozostało 900 HP.
+Strzyga nie spieszyla sie z nastepnym atakiem. Tym razem zblizala sie wolno, szczerzac kly, śliniac sie obrzydliwie.
+a) Ostrożnie obejdź strzygę
+b) Skocz do ataku
+true.
+
+?- a.
+Geralt cofnal sie, szedl pólkolem, ostroznie stawiajac kroki, zwalniajac i przyspieszajac ruchy dekoncentrowal strzyge, utrudnil jej spiecie sie do skoku. Idac wiedzmin rozwijal dlugi, cienki, mocny lancuch, obciazony na koncu. Lancuch byl ze srebra.
+W momencie gdy strzyga sprezyla sie i skoczyla, lancuch swisnal w powietrzu i zwijajac sie jak wąż, w okamgnieniu oplótl ramiona, szyje i glowe potwora. Strzyga zwalila sie w skoku, wydajac przeszywajacy uszy wizg. Miotala sie po posadzce, ryczac okropnie, nie wiadomo bylo, z wscieklosci czy z palacego bólu, jaki zadawal jej nienawistny metal.
+a) Dobądź miecza i zabij strzygę
+b) Odsuń się od spętanej strzygi
+true.
+
+?- b.
+Wiedzmin nie dobywal miecza. Jak do tej pory nic w zachowaniu strzygi nie dawalo powodów przypuszczac, ze móglby to byc przypadek nieuleczalny. Geralt cofnal sie na odpowiednia odleglosc i nie spuszczajac wzroku z kotlujacego sie na posadzce ksztaltu, oddychal gleboko, koncentrowal sie.     
+Lancuch pekl, srebrne ogniwa, jak deszcz, sypnely sie na wszystkie strony, dzwoniac po kamieniu. Zaslepiona wsciekloscia strzyga runela do ataku wyjac.
+a) Odskocz
+b) Zamachnij mieczem
+c) Znak
+true.
+
+?- c.
+Geralt czekal spokojnie, uniesiona prawa dlonia kreslil przed soba Znak Aard. Strzyga poleciala w tyl kilka kroków jak uderzona mlotem, ale utrzymala sie na nogach, wyciagnela szpony, obnazyla kly. Jej wlosy uniosly sie i zalopotaly, jak gdyby szla pod gwaltowny wiatr. Z trudem, charczac, krok po kroku, powoli szla. Jednak szla. Geralt zaniepokoil sie. Nie oczekiwal, ze tak prosty Znak zupelnie sparalizuje strzyge, ale i nie spodziewal sie, ze bestia pokona opór tak latwo.
+Strzyga skulila sie, zrejterowala zygzakiem, Geralt byl znowu blisko, klinga migotala mu w dloni. Oczy wiedzmina rozpalily sie zlowrogim blaskiem, zza zacisnietych zebów rwal sie chrapliwy ryk. Strzyga znów cofnela sie pchnieta do tylu moca skoncentrowanej nienawisci, zlosci i przemocy emanujacych z atakujacego ja czlowieka, bijacych w nia falami, wdzierajacych sie do mózgu i trzewi. Przerazona az do bólu nie znanym jej dotychczas uczuciem wydala z siebie roztrzesiony, cienki kwik, zakrecila sie w miejscu i rzucila do oblakanczej ucieczki w mroczna platanine korytarzy dworzyszcza.
+a) Goń strzygę aby ją zabić
+b) Przygotuj się do odczarowania strzygi
+true.
+
+?- b.
+Geralt, wstrzasany dreszczem, stal posrodku sali. Sam. Zadygotal na wspomnienie momentu, w którym wchlonal w siebie ten ladunek zla, by skierowac go, jak zwierciadlem, na potwora. Nigdy jeszcze nie spotkal sie z taka koncentracja nienawisci i morderczego szalu, nawet u bazyliszków cieszacych sie pod tym wzgledem najgorsza slawa. Tym lepiej, tym mocniejsze uderzenie odebrala sama strzyga. To mu da troche wiecej czasu na dalsze dzialanie, zanim bestia otrzasnie sie z szoku.Strzyga nie moze dostac sie do krypty przed jutrzenka, inaczej caly dotychczasowy trud zda sie na nic.      
+Zszedl po schodach. Krypta byla nieduza, miescila trzy kamienne sarkofagi.
+a) Spójrz na pierwszy sarkofag
+b) Spójrz na drugi sarkofag
+c) Zacznij przygotowania
+true.
+
+?- a.
+Pierwszy sarkofag, stojący w najciemniejszym kącie krypty, był masywny i nienaruszony. Jego pokrywa została dokładnie uszczelniona - widać było ślady starej zaprawy, która z czasem stwardniała niczym skała. W przeciwieństwie do pozostałych grobowców ten wydawał się nietknięty przez wieki. Nie było na nim żadnych śladów prób otwarcia, żadnych pęknięć ani przesunięć.
+Zszedl po schodach. Krypta byla nieduza, miescila trzy kamienne sarkofagi.
+a) Spójrz na pierwszy sarkofag
+b) Spójrz na drugi sarkofag
+c) Zacznij przygotowania
+true.
+
+?- a.
+Pierwszy sarkofag, stojący w najciemniejszym kącie krypty, był masywny i nienaruszony. Jego pokrywa została dokładnie uszczelniona - widać było ślady starej zaprawy, która z czasem stwardniała niczym skała. W przeciwieństwie do pozostałych grobowców ten wydawał się nietknięty przez wieki. Nie było na nim żadnych śladów prób otwarcia, żadnych pęknięć ani przesunięć.
+Zszedl po schodach. Krypta byla nieduza, miescila trzy kamienne sarkofagi.
+a) Spójrz na pierwszy sarkofag
+b) Spójrz na drugi sarkofag
+c) Zacznij przygotowania
+true.
+
+?- b.
+Drugi sarkofag, stojący po lewej stronie krypty, był otwarty i pusty. Pokrywa leżała obok, przesunięta niedbale, jakby ktoś - lub coś - wyszło z niego w pośpiechu. Wewnątrz, na kamiennej płycie, wciąż widniały resztki zbutwiałego materiału, być może dawnego całunu pogrzebowego.
+Zszedl po schodach. Krypta byla nieduza, miescila trzy kamienne sarkofagi.
+a) Spójrz na pierwszy sarkofag
+b) Spójrz na drugi sarkofag
+c) Zacznij przygotowania
+true.
+
+?- c.
+Wiedźmin zaczął przygotowania w grobowcu z którego wyszła strzyga.
+a) W pierwszym
+b) W drugim
+true.
+
+?- b.
+Geralt wydobyl zza pazuchy trzeci flakonik, wypil szybko jego zawartosc, wszedl do grobowca, zanurzyl sie w nim. Zasunal pokrywe dopiero wtedy, gdy z góry uslyszal znów ryk strzygi. Polozyl sie na wznak, na plycie od wewnatrz nakreslil Znak Yrden. Na piersiach polozyl miecz i postawil malenka klepsydre wypelniona fosforyzujacym piaskiem. Skrzyzowal rece. Nie slyszal juz wrzasków strzygi przetrzasajacej dworzyszcze. Przestawal slyszec cokolwiek, bo czworolist i jaskólcze ziele zaczynaly dzialac.
+Kiedy Geralt otworzyl oczy, piasek w klepsydrze przesypal sie juz do konca, co oznaczalo, ze jego letarg byl nawet dluzszy, niz nalezalo. Nadstawil uszu - nie uslyszal nic. Jego zmysly dzialaly juz normalnie. Ujal miecz w dlon, przesunal reka po pokrywie sarkofagu mruczac formule, po czym lekko, na kilka cali, odsunal plyte. Cisza. Odsunal wieko bardziej, usiadl, trzymajac bron w pogotowiu wystawil glowe ponad grobowiec. W krypcie bylo ciemno, ale wiedzmin wiedzial, ze na zewnatrz swita. Skrzesal ognia, zapalil miniaturowy kaganek, uniósl go, slac na sciany krypty dziwaczne cienie.
+Wygramolil sie z sarkofagu, obolaly, zdretwialy, zziebniety. I wtedy dostrzegl ja. Lezala na wznak przy grobowcu, nieprzytomna. Byla raczej brzydka. Szczuplutka, brudna. Wlosy - ploworude - siegaly jej prawie do pasa. Stawiajac kaganek na plycie uklakl przy niej, pochylil sie. Usta miala blade, na kosci policzkowej duzy krwiak od jego uderzenia.
+a) Oglądaj z oddali
+b) Sprawdź jej zęby
+true.
+
+?- b.
+Geralt zdjal rekawice, odlozyl miecz, bezceremonialnie zadarl jej palcem górna warge. Zeby miala normalne. Siegnal po jej reke zagrzebana w splatanych wlosach. Zanim namacal dlon, zobaczyl otwarte oczy. Za pózno. Chlasnela go szponami po szyi, tnac gleboko, krew bryznela jej na twarz. Zawyla, godzac w oczy druga reka.
+Zwalil sie na nia, lapiac za przeguby obu rak, przygwazdzajac do posadzki. Klapnela zebami - juz za krótkimi - przed jego twarza. Uderzyl ja czolem w twarz, mocniej przydusil. Nie miala juz dawnej sily, wila sie tylko pod nim. Nie bylo czasu. Wiedzmin zaklal i ugryzl ja mocno w szyje tuz pod uchem, wbil zeby i zaciskal je, dopóki nieludzkie wycie nie zmienilo sie w cienki, rozpaczliwy krzyk, a potem dlawiacy sie szloch - placz krzywdzonej czternastoletniej dziewczynki.
+Puscil ja, gdy przestala sie poruszac, uniósl sie na kolana. Namacal lezacy obok miecz, przylozyl nieprzytomnej dziewczynie ostrze do gardla, pochylil sie nad jej dlonia. Paznokcie byly brudne, polamane, zakrwawione, ale... normalne. Najzupelniej normalne.
+a) Wstań
+b) Tamuj krwawienie
+true.
+
+?- b.
+Wiedzmin wstal z trudem. Przez wejscie do krypty wlewala sie juz lepko-mokra szarosc poranka. Ruszyl ku schodom, ale zachwial sie, usiadl ciezko na posadzce. Przez przesiakniete plótno krew lala mu sie po rece, sciekala do rekawa. Rozpial kaftan, rozdarl koszule, prul, darl szmaty, wiazal je wokól szyi wiedzac, ze nie ma za duzo czasu, ze zaraz zemdleje... Zdazyl. I zemdlal.
+...
+W Wyzimie, za jeziorem, kogut, stroszac pióra w chlodnej wilgoci, zapial ochryple po raz trzeci. Zobaczyl bielone sciany i belkowany sufit komnatki nad kordegarda. Poruszyl glowa krzywiac sie z bólu, jeknal. Szyje mial obandazowana, grubo, solidnie, fachowo..
+Lez czarowniku - powiedzial Velerad. - Lez, nie ruszaj sie
+a) Spytaj o miecz
+b) Spytaj o królewnę
+true.
+
+?- b.
+Kró... lewna?
+Królewna jak królewna. Chuda. I glupawa taka jakas. Placze bez ustanku. I sika w lózko. Ale Foltest mówi, ze to sie jej odmieni. Mysle, ze nie na gorsze, co, Geralt?
+Wiedzmin zamknal oczy. Dobrze, ide juz - Velerad wstal. - Odpoczywaj. Geralt? Zanim pójde, powiedz, dlaczego chciales ja zagryzc? He? Geralt? Wiedzmin spal.
+Odczarowałeś strzygę. Dobre zakończenie.
+KONIEC GRY.
