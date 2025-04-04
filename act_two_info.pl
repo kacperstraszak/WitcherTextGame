@@ -1,11 +1,11 @@
 /* The Wither (Act II) by Julian Mossakowski */
 /*
 # :- set_prolog_flag(encoding, utf8), [act_two_info].
-
-:- unload_file(act_two).
 */
+:- unload_file(act_two).
+
 :- set_prolog_flag(encoding, utf8).
-:- dynamic rozmowca/1, powinienem_sprawdzic/1, spotkal/1, start/0.
+:- dynamic rozmowca/1, powinienem_sprawdzic/1, spotkal/1, run/0.
 :- dynamic nie_wiem_o/1, wiem_o/1.
 :- retractall(rozmowca(_)),  retractall(nie_wiem_o(_)), retractall(powinienem_sprawdzic(_)).
 :- retractall(niedawana(_)),  retractall(spotkal(_)).
@@ -62,7 +62,7 @@ opis(czarodzieje_2) :-
     write('Tylu wiedzących, a strzyga wciąż poluje. Czy to skonsultowani czarodzieje byli niższego sortu, czy klątwa faktycznie jest tak ciężka?'),nl, nl.
 
 
-start :-
+run :-
     nl, write("============================================================================="), nl,
     write('Piwo, zimne i pieniste, przyniosło Veleradowi trochę ulgi. Wszelki strach, który odczuwał '),
     write('wobec Geralta teraz zniknął, a piwo dodatkowo coraz bardziej rozwiązywało mu język.'),nl,
@@ -74,4 +74,4 @@ start :-
     gen_options.
 
 
-:- start.
+:- run.

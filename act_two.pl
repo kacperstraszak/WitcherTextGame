@@ -3,9 +3,16 @@
 # :- set_prolog_flag(encoding, utf8).
 # [act_two].
 */
-:- dynamic ja/1, masz/1, etap/1, brak/1, cierpliwość_velerada/1, start/0.
+:- dynamic ja/1, masz/1, etap/1, brak/1, cierpliwość_velerada/1, tak/0.
 :- retractall(ja(_)), retractall(masz(_)), retractall(brak(_)), retractall(etap(_)), retractall(cierpliwość_velerada(_)).
 :- retractall(przedstawiles_sie).
+
+/**/
+:- unload_file(combat).
+:- unload_file(dice_game).
+:- unload_file(endings).
+:- unload_file(interactions).
+:- unload_file(locations).
 
 
 
@@ -419,7 +426,7 @@ game_over :-
         write('Velerad zawolal straznikow czatujacych za drzwiami. - Zabierzcie go do aresztu. I '),
         write('przygotujcie pal na jutrzejszą egzekucje.'),nl,nl,
         write('Następnego dnia, kiedy publiczność zebrała się przy rynku, by podziwiać egzekucję, dokonałeś żywota 8 stóp nad ziemią nabity na pal.'),nl, nl,
-        write("Jeśli chcesz spróbować jeszcze raz, napisz 'start.'"), nl,
+        write("Jeśli chcesz spróbować jeszcze raz, napisz 'tak.'."), nl,
         fail.  
 
 instrukcje :- 
@@ -434,7 +441,7 @@ instrukcje :-
         write('ekwipunek - wyświetla przedmioty, które masz przy sobie.'), nl,
         nl.
 
-start :-
+tak :-
         assert(ja(stoje)),
         assert(velerad_woli_zebys_usiadl(dalej)),
         assert(mozesz_usiasc(bliżej)),
@@ -456,4 +463,4 @@ start :-
         write('Twój wyglad i zachowanie w karczmie dawało mu powodów, żeby się ciebie bać. Lepiej robić, co każe.'), nl,
         write('Możesz usiąść BLIŻEJ lub DALEJ od niego.'), nl,
         nl.
-:- start.
+:- tak.

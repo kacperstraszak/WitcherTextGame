@@ -23,4 +23,4 @@ good_ending :-
     writeln('Za twoimi plecami – milczenie, krew i oczy, które już nigdy nie spojrzą na świat tak samo.'),
     nl,
     writeln('KONIEC ROZDZIAŁU I.'),
-    halt.
+    [act_two].
