@@ -61,6 +61,7 @@ handle_choice(b) :-
 
 handle_choice(a) :-
     location(fox_inn),
+    \+ in_fight(true),
     has_beer(false),
     !,
     (has_coins(2) ->
@@ -72,22 +73,85 @@ handle_choice(a) :-
         writeln('Nie stać cię na piwo! (potrzebne 2 monety)')
     ).
 
+handle_choice(a) :-
+    location(fox_inn),
+    \+ in_fight(true),
+    has_beer(true),
+    !,
+    writeln('"Dopiero ci nalałem, uspokój sie pijaczyno!"').
+
 handle_choice(b) :-
     location(fox_inn),
+    \+ in_fight(true),
     !,
     (has_coins(20) ->
         deduct_coin(20),
-        good_ending
+        (has_beer(true) ->
+            writeln('Gdy sięgasz po kufel, ospowaty drągal wstaje z ławy. "Wiedźmińskie ścierwo! Za mojego brata!"'),
+            writeln('Masz 5 sekund na decyzję! Wpisz "kufel." aby rzucić kuflem w drągala:'),
+            get_time(Start),
+            read_line_to_string(user_input, Input),
+            get_time(End),
+            (Input == "kufel.", End - Start =< 5 ->
+                retract(has_beer(true)),
+                assert(threw_mug(true)),
+                writeln('Z błyskawiczną szybkością rozbijasz kufel na głowie drągala!'),
+                writeln('"Ała, zaraza!" - krzyczy, osuwając się na podłogę. Jego kumpel cofa się o krok.'),
+                start_combat(1)  % Walka tylko z kumplem
+            ;
+                writeln('Nie zdążyłeś zareagować! Drągal i jego kumpel atakują!'),
+                start_combat(2)  % Walka z obydwoma
+            )
+        ;
+            writeln('Ospowaty drągal wstaje z ławy. "Nie ma tu dla ciebie miejsca rivski hultaju!"'),
+            writeln('Jego kumpel również się podnosi. Będziesz musiał walczyć z obydwoma!'),
+            start_combat(2)
+        )
     ;
         writeln('Nie stać cię na nocleg! (potrzebne 20 monet)')
     ).
 
 handle_choice(c) :-
     location(fox_inn),
+    \+ in_fight(true),
     !,
     leave_to_gate.
 
-% Funkcje pomocnicze
+handle_choice(a) :-
+    in_fight(true),
+    !,
+    random(8, 13, Damage),
+    apply_damage(enemy, Damage),
+    check_victory,
+    enemy_turn.
+
+handle_choice(b) :-
+    in_fight(true),
+    !,
+    random(0, 100, Chance),
+    (Chance < 75 -> 
+        random(15, 26, Damage),
+        apply_damage(enemy, Damage),
+        writeln('Mocny cios trafia celnie!')
+    ;
+        writeln('Mocny cios chybił!')
+    ),
+    check_victory,
+    enemy_turn.
+
+handle_choice(c) :-
+    in_fight(true),
+    !,
+    random(0, 100, Chance),
+    (Chance < 80 ->
+        writeln('Zręcznie unikasz ataku przeciwnika!')
+    ;
+        random(5, 16, Damage),
+        apply_damage(player, Damage),
+        format('Nie udało się uniknąć! Otrzymujesz ~w obrażeń.~n', [Damage])
+    ),
+    (health(HP), HP > 0 -> enemy_turn ; true).
+
 has_coins:-
     gold(G),
     G >= 2.

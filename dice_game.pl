@@ -22,7 +22,6 @@ play_round :-
     writeln('b) Pasuj (strać 1 monetę).').
 
 play_second_round :-
-    % Najpierw sprawdź czy wartości istnieją
     (current_bank_sum(BankSum), current_player_sum(PlayerSum) ->
         deduct_coin(1),
         random(1, 5, B4), random(1, 5, B5), random(1, 5, B6), % Zmodyfikowane żeby łatwiej grać
@@ -31,19 +30,16 @@ play_second_round :-
         FinalBankSum is BankSum + B4 + B5 + B6,
         FinalPlayerSum is PlayerSum + D4 + D5 + D6,
         
-        % Aktualizuj sumy
         retract(current_bank_sum(_)),
         retract(current_player_sum(_)),
         assert(current_bank_sum(FinalBankSum)),
         assert(current_player_sum(FinalPlayerSum)),
         
-        % Wyświetl wyniki
         format('Twój drugi rzut: ~w + ~w + ~w~n', [D4, D5, D6]),
         format('Łącznie: ~w~n', [FinalPlayerSum]),
         format('Rzut banku:  ~w + ~w + ~w~n', [B4, B5, B6]),
         format('Łącznie: ~w~n', [FinalBankSum]),
         
-        % Sprawdź wynik
         (FinalPlayerSum >= FinalBankSum ->
             award_win(5),
             writeln('"Do diabła z Caingorn! Jakim cudem ciągle wygrywasz, wiedźminie?!" - hazardzista spluwa pod stół, nie kryjąc irytacji.')
@@ -52,7 +48,6 @@ play_second_round :-
         ),
         writeln('----------------------------------------------------------------------------'),
         
-        % Zakończ rundę
         retract(in_dice_game(_))
     ;
         writeln('Błąd gry: brak danych o poprzednich rzutach!'),
