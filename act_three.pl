@@ -27,3 +27,4 @@ a :- handle_choice(a).
 b :- handle_choice(b).
 c :- handle_choice(c).
 
+start_3.

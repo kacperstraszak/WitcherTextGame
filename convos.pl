@@ -26,17 +26,17 @@ a :-
     write('- Ze strzygami też?'),nl,
     write('- Też.'),nl,
     write('- A więc dobrze. Zostawię cię teraz z moimi doradcami, poinformują cię o tym, o czym Velerad nie był w stanie. Mnie wzywają inne sprawy'),nl,
-    write('Król wychodzi, a wy siadacie do przedyskutowania sprawy.'), nl, 
+    write('Król wychodzi, a wy siadacie do przedyskutowania sprawy.'), nl,
     gen_options, !.
 
-a :- 
+a :-
     rozmowca(segelin),
     nie_wiem_o(strzyga_2),
     retract(nie_wiem_o(strzyga_2)),
     retract(powinienem_sprawdzic(strzyga_2)),
     assert(wiem_o(strzyga_2)),
     write('- Czy ataki na ludzi zdarzają sie tylko podczas pełni?'), nl,
-    write('- Tak - odrzekł Segelin. - Jeżeli napada poza starym pałacem. W pałacu, niezaleznie od fazy 
+    write('- Tak - odrzekł Segelin. - Jeżeli napada poza starym pałacem. W pałacu, niezaleznie od fazy
 ksieżyca, ludzie ginęli zawsze. Ale wychodzi tylko podczas pełni, a i to nie kazdej. '), nl,
     write('- Czy był chociaż jeden wypadek ataku za dnia?'), nl,
     write('- Nie. Za dnia nie. '), nl,
@@ -46,7 +46,7 @@ a :-
     rozmowca(velerad),
     write("Poczekaj, może jeszcze Velerad ci coś powie tutaj, niepilnowany przez dwór króla."), nl, !.
 
-a :- 
+a :-
     meeting,
     funnel.
 
@@ -67,13 +67,13 @@ b :-
     write('Na szczęście długo nie pożyła. Adda zresztą też. I tutaj Foltest znów się wykazał, bo zamiast spalić bękarta, razem z jej matką pochował ją w pałacowej krypcie. '),nl,
     gen_options, !.
 
-b :- 
+b :-
     rozmowca(velerad),
     wiem_o(strzyga),
     retract(nie_wiem_o(czarodzieje_1)),
     retract(powinienem_sprawdzic(czarodzieje_1)),
     assert(wiem_o(czarodzieje_1)),
-    
+
     write('- Należało wezwać kogoś z Wiedzących.'),nl,
     write('- Może i trzeba było. W każdym razie nie odczuwaliśmy potrzeby przez 7 lat, kiedy to pewnej pełni niemowlak '),
     write('wyszedł z sarkofagu i zaatakował pałac. Bestia podrosła w trumnie, i to nieźle, a i zęby wyrosły jej jak się patrzy. '),
@@ -84,7 +84,7 @@ b :-
     write('a on uczepił się tego pomysłu i już nie było mowy o zabijaniu zębatej królewny.'), nl,
     gen_options, !.
 
-b :- 
+b :-
     rozmowca(segelin),
     nie_wiem_o(czarodzieje_2),
     retract(nie_wiem_o(czarodzieje_2)),
@@ -107,11 +107,11 @@ b :- rozmowca(velerad),
     write("Przebadaj inne wątki, aby mieć pewność, że nic cię nie ominie."),nl,
     gen_options, !.
 
-b :- 
+b :-
     meeting,
     funnel.
 
-c :- 
+c :-
     nie_wiem_o(wiedzmin_1),
     retract(nie_wiem_o(wiedzmin_1)),
     retract(powinienem_sprawdzic(wiedzmin_1)),
@@ -127,7 +127,7 @@ c :-
     write('- Był jeszcze jeden.  - Velerad zamilkł, jakby jednak powiedział coś, czego nie powinien.'),nl,
     gen_options, !.
 
-c :- 
+c :-
     wiem_o(wiedzmin_1),
     retract(nie_wiem_o(wiedzmin_2)),
     retract(powinienem_sprawdzic(wiedzmin_2)),
@@ -137,13 +137,13 @@ c :-
     write('-Eh.. Tak, był jeszcze jeden. Z poczatku, gdy mu Foltest zagrozil
 szubienica, jeżeli zabije lub okaleczy strzyge, roześmiał sie tylko i zaczął sie pakować. No, ale
 potem podjął się zadania. Widzisz, Geralt, jest tu w Wyzimie paru rozumnych ludzi, nawet na
-wysokich stanowiskach, którym cała ta sprawa obrzydła. Ponoć przekonali wiedźmina, żeby załatwił sprawę bez czarów 
+wysokich stanowiskach, którym cała ta sprawa obrzydła. Ponoć przekonali wiedźmina, żeby załatwił sprawę bez czarów
 i zatłukł strzygę, a całość wytłumaczyłoby się jako wypadek przy pracy. Król odesłałby go z niczym, ale za to możni
-panowie podzieliliby się kiesą. Ostatecznie nic takiego się nie stało, wiedźmin zwiał gdy zobaczył pewnej nocy 
-naszą strzygę w akcji.'),nl, 
+panowie podzieliliby się kiesą. Ostatecznie nic takiego się nie stało, wiedźmin zwiał gdy zobaczył pewnej nocy
+naszą strzygę w akcji.'),nl,
     gen_options, !.
 
-c :- 
+c :-
     wiem_o(wiedzmin_2),
     retract(nie_wiem_o(druga_nagroda)),
     retract(powinienem_sprawdzic(druga_nagroda)),
@@ -173,7 +173,7 @@ przeżył. Trudno będzie nam dzisiaj powiedzieć gdzie jest, tak dawno to było
 ending(c) :-
     powinienem_sprawdzic(_),
     write('Jeśli chcesz, może uda nam się załatwić tobie spotkanie z nim.'),
-    gen_options, !.   
+    gen_options, !.
 
 ending(ab) :-
     powinienem_sprawdzic(_),
@@ -186,18 +186,18 @@ ending(_) :-
 ending :-
     nl, write("============================================================================="), nl,
     write('2 dni po rozmowie z Ostritem i Segelinem w końcu przyprowadzono młynarza do pokoju, gdzie zakwaterowano Wiedźmina.
-Rozmowa z nim nic nie dała. Był przerażony, cały czas bełkotał i jąkał się. Więcej powiedziały mu jego blizny. 
+Rozmowa z nim nic nie dała. Był przerażony, cały czas bełkotał i jąkał się. Więcej powiedziały mu jego blizny.
 Strzyga miała naprawdę szeroki rozstaw szczęk i ostre zęby i pazury. Kiedy młynarza wyprowadzono, do pokoju wszedł Foltest.'),nl,
     write('- Siadaj, wizyta nieoficjalna. - rzekł król na wejściu. - No, to jak wygląda sytuacja, mistrzu wiedźminie?'),nl,
-    write('- Do pełni cztery dni. Wtedy będzie można odczynić klątwę, jeśli spędzi się noc w krypcie, a trzeci kur zaskoczy.. 
+    write('- Do pełni cztery dni. Wtedy będzie można odczynić klątwę, jeśli spędzi się noc w krypcie, a trzeci kur zaskoczy..
 królewnę poza sarkofagiem. '),nl,
     write('- Strzygę, nazywajmy rzeczy po imieniu, królewną to ona będzie. Czyli sprawa wydaje się prosta.'),nl,
     write('- To nie jest proste. Noc trzeba przeżyć, a jeszcze mogą wystąpić inne komplikacje. Są przypadki... beznadziejne.'),nl,
-    write('- Tak, rozumiem. Słysze takie rzeczy od niektórych - to beznadziejne, lepiej na wstępie bez ceregieli skończyć sprawę, 
-królowi powiedzieć, że inaczej się nie dało. Król nie zapłaci, ale my zapłacimy. I tanio im to wyjdzie, bo król każe powiesić wiedźmina, 
+    write('- Tak, rozumiem. Słysze takie rzeczy od niektórych - to beznadziejne, lepiej na wstępie bez ceregieli skończyć sprawę,
+królowi powiedzieć, że inaczej się nie dało. Król nie zapłaci, ale my zapłacimy. I tanio im to wyjdzie, bo król każe powiesić wiedźmina,
 więc nawet grosza nie weźmie. '), nl,
     write("- Król bezwarunkowo każe ściąć wiedźmina?"),nl,
-    write("- Król nie wie. To jasne, że zabijesz ją, gdy się zrobi gorąco, czy mi się to podoba, czy nie. Bo inaczej ona ciebie zabije. Nie dopuszczę, jednak, aby zabito ją nie próbując uratować. Nie będę wiedział, co się tam wydarzy, ale 
+    write("- Król nie wie. To jasne, że zabijesz ją, gdy się zrobi gorąco, czy mi się to podoba, czy nie. Bo inaczej ona ciebie zabije. Nie dopuszczę, jednak, aby zabito ją nie próbując uratować. Nie będę wiedział, co się tam wydarzy, ale
 wierzę ci. Jeśli mi obiecasz, że zrobisz wszystko, co w twojej mocy, żeby ją odczarować, puszczę cię wolno, jeżeli ona nie przeżyje. Obiecasz mi?"),nl,
     write('     Wybierz opcje:'),nl,
     write('     a. tak.'),nl,
@@ -207,4 +207,4 @@ wierzę ci. Jeśli mi obiecasz, że zrobisz wszystko, co w twojej mocy, żeby j�
 
 funnel:-
     nl, write("============================================================================="), nl,
-    write("Tu się wczytuje akt III"), nl.
+    [act_three].
