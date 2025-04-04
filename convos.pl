@@ -172,7 +172,7 @@ przeżył. Trudno będzie nam dzisiaj powiedzieć gdzie jest, tak dawno to było
 
 ending(c) :-
     powinienem_sprawdzic(_),
-    write('Jeśli chcesz, może uda nam się załatwić tobie spotkanie z nim.'),
+    write('Jeśli chcesz, może uda nam się załatwić tobie spotkanie z nim.'), nl,
     gen_options, !.
 
 ending(ab) :-
@@ -206,5 +206,6 @@ wierzę ci. Jeśli mi obiecasz, że zrobisz wszystko, co w twojej mocy, żeby j�
 
 
 funnel:-
+    write("KONIEC ROZDZIAŁU II"),
     nl, write("============================================================================="), nl,
     [act_three].
