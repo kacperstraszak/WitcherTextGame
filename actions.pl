@@ -25,9 +25,9 @@ action :-
      Stage == 21 -> action_21;
      Stage == 22 -> action_22;
      Stage == 23 -> action_23;
-     Stage == 0 -> bad_ending;
-     Stage == 0_1 -> bad_ending_2;
-     Stage == 0_2 -> good_ending;
+     Stage == 90 -> bad_ending;
+     Stage == 91 -> bad_ending_2;
+     Stage == 92 -> good_ending;
      writeln('Błąd etapu: nieznany etap')).
 
 action_1 :-
@@ -351,32 +351,11 @@ handle_choice(a) :-
 handle_choice(b) :-
     stage(14),
     !,
-    writeln('Strzyga rzuca się na ciebie. Umierasz.'),
-    player_dead(true),
+    writeln('Głupi ruch. Strzyga rzuca się na ciebie.'),
+    retract(player_dead(false)),
+    assert(player_dead(true)),
     retract(stage(14)),
-    assert(stage(0)),
-    action.
-
-action_14 :-
-    writeln('Strzyga nie spieszyla sie z nastepnym atakiem. Tym razem zblizala sie wolno, szczerzac kly, śliniac sie obrzydliwie.'),
-    writeln('a) Ostrożnie obejdź strzygę'),
-    writeln('b) Skocz do ataku').
-
-handle_choice(a) :-
-    stage(14),
-    !,
-    writeln('Geralt cofnal sie, szedl pólkolem, ostroznie stawiajac kroki, zwalniajac i przyspieszajac ruchy dekoncentrowal strzyge, utrudnil jej spiecie sie do skoku. Idac wiedzmin rozwijal dlugi, cienki, mocny lancuch, obciazony na koncu. Lancuch byl ze srebra.'),
-    retract(stage(14)),
-    assert(stage(15)),
-    action.
-
-handle_choice(b) :-
-    stage(14),
-    !,
-    writeln('Strzyga rzuca się na ciebie. Umierasz.'),
-    player_dead(true),
-    retract(stage(14)),
-    assert(stage(0)),
+    assert(stage(90)),
     action.
 
 action_15 :-
@@ -388,9 +367,10 @@ handle_choice(a) :-
     stage(15),
     !,
     writeln('Źle, miałeś nie zabijać strzygi.'),
-    striga_dead(true),
+    retract(striga_dead(false)),
+    assert(striga_dead(true)),
     retract(stage(15)),
-    assert(stage(0_1)),
+    assert(stage(91)),
     action.
 
 handle_choice(b) :-
@@ -440,9 +420,10 @@ handle_choice(a) :-
     stage(17),
     !,
     writeln('Źle, miałeś nie zabijać strzygi.'),
-    striga_dead(true),
+    retract(striga_dead(false)),
+    assert(striga_dead(true)),
     retract(stage(17)),
-    assert(stage(0_1)),
+    assert(stage(91)),
     action.
 
 handle_choice(b) :-
@@ -488,7 +469,7 @@ handle_choice(a) :-
     !,
     writeln('Źle.'),
     retract(stage(19)),
-    assert(stage(0_1)),
+    assert(stage(91)),
     action.
 
 handle_choice(b) :-
@@ -525,7 +506,7 @@ action_21 :-
     writeln('Zwalil sie na nia, lapiac za przeguby obu rak, przygwazdzajac do posadzki. Klapnela zebami - juz za krótkimi - przed jego twarza. Uderzyl ja czolem w twarz, mocniej przydusil. Nie miala juz dawnej sily, wila sie tylko pod nim. Nie bylo czasu. Wiedzmin zaklal i ugryzl ja mocno w szyje tuz pod uchem, wbil zeby i zaciskal je, dopóki nieludzkie wycie nie zmienilo sie w cienki, rozpaczliwy krzyk, a potem dlawiacy sie szloch - placz krzywdzonej czternastoletniej dziewczynki.'),
     writeln('Puscil ja, gdy przestala sie poruszac, uniósl sie na kolana. Namacal lezacy obok miecz, przylozyl nieprzytomnej dziewczynie ostrze do gardla, pochylil sie nad jej dlonia. Paznokcie byly brudne, polamane, zakrwawione, ale... normalne. Najzupelniej normalne.'),
     writeln('a) Wstań'),
-    writeln('a) Tamuj krwawienie').
+    writeln('b) Tamuj krwawienie').
 
 handle_choice(a) :-
     stage(21),
@@ -572,24 +553,24 @@ handle_choice(b) :-
 action_23 :-
     writeln('Wiedzmin zamknal oczy. Dobrze, ide juz - Velerad wstal. - Odpoczywaj. Geralt? Zanim pójde, powiedz, dlaczego chciales ja zagryzc? He? Geralt? Wiedzmin spal.'),
     retract(stage(23)),
-    assert(stage(0_2)),
+    assert(stage(92)),
     action.
 
 bad_ending :-
-    stage(0),
+    stage(90),
     !,
     writeln('Umarłeś.'),
     writeln('KONIEC GRY.').
 
 bad_ending_2 :-
-    stage(0_1),
+    stage(91),
     !,
     writeln('Nie udało się odczarować strzygi.'),
     writeln('KONIEC GRY.').
 
 
 good_ending :-
-    stage(0_2),
+    stage(92),
     !,
     writeln('Odczarowałeś strzygę. Dobre zakończenie.'),
     writeln('KONIEC GRY.').
@@ -598,10 +579,10 @@ good_ending :-
 chance_jump :-
     random(1, 101, Roll),
     (Roll =< 80 ->  % 80% szans na unik
-        writeln('Zwinny unik! Udaje ci się uniknąć ataku Strzygi.'),
+        writeln('Zwinny unik! Udaje ci się uniknąć ataku Strzygi.')
     ;
         writeln('Nie udało się uniknąć...')),
-        player_damage(5).
+        player_damage(5)
     .
 
 chance_attack :-
@@ -610,7 +591,7 @@ chance_attack :-
         writeln('Zadajesz obrażenia.'),
         striga_damage(10)
     ;
-        writeln('Atak nieudany...')).
+        writeln('Atak nieudany...'))
     .
 
 chance_attack_2 :-
@@ -619,7 +600,7 @@ chance_attack_2 :-
         writeln('Strzyga zaryczala potwornie, wypelniajac dworzyszcze dudniacym echem, przypadla do ziemi, zamarla i poczela wyc, glucho, zlowrogo, wsciekle. Wiedzmin usmiechnal sie zlosliwie. Pierwsza próba, tak jak liczyl, wypadla pomyslnie. Srebro bylo zabójcze dla strzygi, jak dla wiekszosci potworów powolanych do zycia przez czary. Istniala wiec szansa: bestia byla jak inne, a to moglo gwarantowac pomyslne odczarowanie, zas srebrny miecz, ostatecznosc, mógl gwarantowac mu zycie.'),
         striga_damage(100)
     ;
-        writeln('Atak nieudany... Strzyga boi się srebra, więc pewnie jest szansa ją odczarować.')).
+        writeln('Atak nieudany... Strzyga boi się srebra, więc pewnie jest szansa ją odczarować.'))
     .
 
 player_damage(Damage) :-
@@ -627,15 +608,21 @@ player_damage(Damage) :-
     NewHP is max(0, HP - Damage),
     retract(health(_)),
     assert(health(NewHP)),
-    (NewHP > 0 ->
+    ( NewHP > 0 ->
         format('Tracisz ~w zdrowia. Pozostało ci ~w HP.~n', [Damage, NewHP])
-    ; player_dead(true)).
+    ;
+        retract(player_dead(false)),
+        assert(player_dead(true))
+    ).
 
 striga_damage(Damage) :-
     striga_health(HP),
     NewHP is max(0, HP - Damage),
     retract(striga_health(_)),
     assert(striga_health(NewHP)),
-    (NewHP > 0 ->
+    ( NewHP > 0 ->
         format('Zadajesz ~w obrażeń. Strzydze pozostało ~w HP.~n', [Damage, NewHP])
-    ; striga_dead(true)).
+    ;
+        retract(striga_dead(false)),
+        assert(striga_dead(true))
+    ).
