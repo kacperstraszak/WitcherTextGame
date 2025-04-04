@@ -1,3 +1,4 @@
+/* The Wither (Act II) by Julian Mossakowski */
 :- [options].
 :- dynamic meeting/0.
 :- retractall(meeting).

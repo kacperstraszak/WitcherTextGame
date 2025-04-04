@@ -3,7 +3,7 @@
 # :- set_prolog_flag(encoding, utf8).
 # [act_two].
 */
-:- dynamic ja/1, masz/1, etap/1, brak/1, cierpliwość_velerada/1.
+:- dynamic ja/1, masz/1, etap/1, brak/1, cierpliwość_velerada/1, start/0.
 :- retractall(ja(_)), retractall(masz(_)), retractall(brak(_)), retractall(etap(_)), retractall(cierpliwość_velerada(_)).
 :- retractall(przedstawiles_sie).
 
@@ -456,3 +456,4 @@ start :-
         write('Twój wyglad i zachowanie w karczmie dawało mu powodów, żeby się ciebie bać. Lepiej robić, co każe.'), nl,
         write('Możesz usiąść BLIŻEJ lub DALEJ od niego.'), nl,
         nl.
+:- start.

@@ -1,3 +1,4 @@
+/* The Wither (Act II) by Julian Mossakowski */
 sprawdze(krol):-
     write('     a. "To król wydał to zlecenie. Więcej dowiem się od niego."'),nl.
 sprawdze(strzyga):-
