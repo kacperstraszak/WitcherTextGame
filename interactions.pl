@@ -127,8 +127,7 @@ handle_choice(a) :-
     !,
     random(8, 13, Damage),
     apply_damage(enemy, Damage),
-    check_victory,
-    enemy_turn.
+    check_victory.
 
 handle_choice(b) :-
     in_fight(true),
@@ -141,8 +140,7 @@ handle_choice(b) :-
     ;
         writeln('Mocny cios chybił!')
     ),
-    check_victory,
-    enemy_turn.
+    check_victory.
 
 handle_choice(c) :-
     in_fight(true),
@@ -155,7 +153,7 @@ handle_choice(c) :-
         apply_damage(player, Damage),
         format('Nie udało się uniknąć! Otrzymujesz ~w obrażeń.~n', [Damage])
     ),
-    (health(HP), HP > 0 -> enemy_turn ; true).
+    (health(HP), HP > 0 -> check_victory ; true).
 
 has_coins:-
     gold(G),

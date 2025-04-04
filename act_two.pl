@@ -448,6 +448,8 @@ tak :-
         assert(masz(medalion)),
         assert(etap(1)),
         assert(cierpliwość_velerada(3)),
+        nl, write('----------------------------------------------------------------------------------------------------. '), nl,
+        nl, write('ROZDZIAŁ II. '), nl,
         nl, write('Strażnicy prowadzą cię przed Velerada, grododzierżcę Wyzimy. W karczmie straciłeś ostrożność. '), nl,
         write('Tutaj nie możesz popełnić tego samego błędu. Velerad da ci tylko 3 szanse, zanim kompletnie wyprowadzisz go z równowagi. '), nl, nl,
         instrukcje,

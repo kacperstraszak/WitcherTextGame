@@ -41,7 +41,7 @@ play_second_round :-
         format('Łącznie: ~w~n', [FinalBankSum]),
         
         (FinalPlayerSum >= FinalBankSum ->
-            award_win(5),
+            award_win(4),
             writeln('"Do diabła z Caingorn! Jakim cudem ciągle wygrywasz, wiedźminie?!" - hazardzista spluwa pod stół, nie kryjąc irytacji.')
         ;
             writeln('"Hah! Może czas wrócić do zabijania potworów, co? Kości to nie twoja specjalność!" - prycha, rozkładając ręce.')
