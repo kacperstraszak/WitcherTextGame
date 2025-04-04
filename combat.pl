@@ -136,7 +136,7 @@ check_victory :-
     bad_ending.
 
 check_victory :-
-    true.
+    enemy_turn.
 
 find_active_enemies(Active) :-
     (heavy_health(H1), H1 > 0 ->
