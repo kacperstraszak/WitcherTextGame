@@ -5,7 +5,7 @@ bad_ending :-
 
 good_ending :-
     nl,
-    writeln('Kumpel jeszcze próbował wstać, jeszcze coś wybełkotał przez zakrwawione zęby, ale ostrze przecisnęło się przez powietrze raz jeszcze. I wtedy zamilkł.'),
+    writeln('Kumpel jeszcze próbował wstać, wybełkotał coś przez zakrwawione zęby, ale ostrze ponownie przecisnęło się przez powietrze. I wtedy zamilkł.'),
     nl,
     writeln('W karczmie zapanowała cisza. Tylko w kącie ktoś łkał cicho, ktoś inny wymiotował za beczką po kapuście.'),
     writeln('Karczmarz, blady jak płótno, osunął się na kolana. Nikt nie odważył się spojrzeć ci w oczy.'),
