@@ -154,7 +154,169 @@ action_6 :-
 handle_choice(a) :-
     stage(6),
     !,
-    writeln('Koniec etapu.'),
+    writeln('Tak.'),
     retract(stage(6)),
     assert(stage(7)),
     action.
+
+handle_choice(b) :-
+    stage(6),
+    !,
+    writeln('Nie.'),
+    retract(stage(6)),
+    assert(stage(7)),
+    action.
+
+action_7 :-
+    writeln('Wiedzminie?'),
+    writeln('Tak?'),
+    writeln('To prawda, ze chcialem obalic Foltesta. Nie ja jeden. Ale ja jeden pragnalem jego smierci, chcialem, by umarl w mekach, by oszalal, by zywcem zgnil. Wiesz, dlaczego?'),
+    writeln('a) Powiedz mu żeby zamilkł.'),
+    writeln('b) Słuchaj dalej.').
+
+handle_choice(a) :-
+    stage(7),
+    !,
+    writeln('Zamilcz - warknął Geralt. Mężczyzna zignorował jego prośbę.'),
+    retract(stage(7)),
+    assert(stage(8)),
+    action.
+
+handle_choice(b) :-
+    stage(7),
+    !,
+    writeln('...'),
+    retract(stage(7)),
+    assert(stage(8)),
+    action.
+
+action_8 :-
+    writeln('Kochalem Adde. Królewska siostre. Królewska kochanke. Królewska dziewke. Kochalem ja... Uwierz mi, nie rzucalem zadnych uroków. Nie znam sie na zadnych czarach. Tylko raz w zlosci powiedzialem... Tylko raz. To jego matka, stara królowa. To na pewno ona. Nie mogla patrzec, ze on i Adda... To nie ja. Ja tylko raz, wiesz, próbowalem perswadowac, a Adda... Wiedzminie! Zamroczylo mnie i powiedzialem... Wiedzminie? To ja? Ja?'),
+    writeln('a) Tak, to twoja wina.'),
+    writeln('b) Nie, to nie twoja wina.'),
+    writeln('c) To już nie ma znaczenia.').
+
+handle_choice(a) :-
+    stage(8),
+    !,
+    retract(stage(8)),
+    assert(stage(9)),
+    action.
+
+handle_choice(b) :-
+    stage(8),
+    !,
+    retract(stage(8)),
+    assert(stage(9)),
+    action.
+
+handle_choice(c) :-
+    stage(8),
+    !,
+    retract(stage(8)),
+    assert(stage(9)),
+    action.
+
+action_9 :-
+    writeln('Wiedzminie? Pólnoc blisko?; Blisko.'),
+    writeln('Ostrit nie uslyszal zgrzytu odsuwanej plyty grobowca, ale wiedzmin tak. Pochylil sie i rozcial sztyletem wiezy wielmozy. Ostrit nie czekal na zadne slowa, zerwal sie, niezgrabnie pokustykal zdretwialy, pobiegl. Jego wzrok na tyle juz przyzwyczail sie do ciemnosci, ze widzial droge prowadzaca z glównej sali do wyjscia.'),
+    writeln('Z hukiem wyskoczyla z podlogi plyta blokujaca wejscie do krypty. Geralt, przezornie ukryty za balustrada schodów, dostrzegl pokraczna postac strzygi, pedzaca zwinnie, szybko i nieomylnie w slad za oddalajacym sie tupotem butów Ostrita. Strzyga nie wydala z siebie najmniejszego dzwieku.'),
+    writeln('a) Krzyknij “Uważaj!”'),
+    writeln('b) Oglądaj rozwój sytuacji.').
+
+handle_choice(a) :-
+    stage(9),
+    !,
+    writeln('Wiedźmin krzyknął, ale na niewiele się to zdało.'),
+    retract(stage(9)),
+    assert(stage(10)),
+    action.
+
+handle_choice(b) :-
+    stage(9),
+    !,
+    writeln('Wiedźmin nie zareagował.'),
+    retract(stage(9)),
+    assert(stage(10)),
+    action.
+
+action_10 :-
+    writeln('Potworny, rozedrgany, opetanczy wrzask rozdarl noc, wstrzasnal starymi murami i trwal, wznoszac sie i opadajac, wibrujac. Wiedzmin nie mógl dokladnie ocenic odleglosci - jego wyczulony sluch mylil - ale wiedzial, ze strzyga dopadla Ostrita szybko.'),
+    writeln('Strzyga pożerała Ostrita. Wiedźmin poprawił zbroję i czekał. Uslyszal. Szla powoli, czlapiac po posadzce. A potem zobaczyl ja.'),
+    writeln('Nieproporcjonalnie duza glowa osadzona na krótkiej szyi okolona byla splatana, wijaca sie aureola czerwonawych wlosów. Oczy swiecily w mroku jak dwa karbunkuly.'),
+    writeln('Strzyga stala nieruchomo, wpatrzona w Geralta. Nagle otworzyla paszcze - jak gdyby chwalac sie rzedami bialych, spiczastych zebisk, po czym klapnela zuchwa z trzaskiem przypominajacym zamykanie skrzyni.'),
+    writeln('a) Dobądź miecza'),
+    writeln('b) Odskocz').
+
+handle_choice(a) :-
+    stage(10),
+    !,
+    writeln('Zanim Geralt zdążył sięgnąć po miecz, strzyga skoczyla, z miejsca, bez rozbiegu, godzac w wiedzmina okrwawionymi pazurami..'),
+    retract(stage(10)),
+    assert(stage(11)),
+    action.
+
+handle_choice(b) :-
+    stage(10),
+    !,
+    writeln('Geralt odskoczyl w bok, zawirowal w blyskawicznym piruecie, strzyga otarla sie o niego, tez zawirowala, tnac powietrze szponami.'),
+    retract(stage(10)),
+    assert(stage(11)),
+    action.
+
+action_11 :-
+    writeln('Strzyga zaatakowala ponownie, natychmiast, z pólobrotu, klapiac zebami tuz przed piersia Geralta.'),
+    writeln('a) Odskocz'),
+    writeln('b) Zamachnij mieczem').
+
+handle_choice(a) :-
+    stage(11),
+    !,
+    chance_jump,
+    retract(stage(11)),
+    assert(stage(12)),
+    action.
+
+handle_choice(b) :-
+    stage(11),
+    !,
+    chance_attack,
+    retract(stage(11)),
+    assert(stage(12)),
+    action.
+
+chance_jump :-
+    random(1, 101, Roll),
+    (Roll =< 80 ->  % 80% szans na unik
+        writeln('Zwinny unik! Udaje ci się uniknąć ataku Strzygi.'),
+    ;
+        writeln('Nie udało się uniknąć...')),
+        player_damage(5).
+    .
+
+chance_attack :-
+    random(1, 101, Attack),
+    (Attack =< 60 ->  % 60% szans na atak
+        writeln('Zadajesz obrażenia.'),
+        striga_damage(10)
+    ;
+        writeln('Atak nieudany...')).
+    .
+
+player_damage(Damage) :-
+    health(HP),
+    NewHP is max(0, HP - Damage),
+    retract(health(_)),
+    assert(health(NewHP)),
+    (NewHP > 0 ->
+        format('Tracisz ~w zdrowia. Pozostało ci ~w HP.~n', [Damage, NewHP])
+    ; player_dead(true)).
+
+striga_damage(Damage) :-
+    striga_health(HP),
+    NewHP is max(0, HP - Damage),
+    retract(striga_health(_)),
+    assert(striga_health(NewHP)),
+    (NewHP > 0 ->
+        format('Zadajesz ~w obrażeń. Strzydze pozostało ~w HP.~n', [Damage, NewHP])
+    ; striga_dead(true)).
