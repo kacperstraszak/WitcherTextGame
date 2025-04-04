@@ -330,7 +330,7 @@ dialog(3) :-
         sub_dialog(1).
 
 dialog(4) :-
-        write('medalion wiedźmiński masz?'), nl.
+        write('Medalion wiedźmiński masz?'), nl.
 
 dialog(5) :-
         write('- Imię jakies masz? Może być byle jakie, nie pytam z ciekawości, tylko dla ułatwienia rozmowy. '), nl.
