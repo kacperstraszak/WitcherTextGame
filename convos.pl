@@ -172,7 +172,7 @@ przeżył. Trudno będzie nam dzisiaj powiedzieć gdzie jest, tak dawno to było
 
 ending(c) :-
     powinienem_sprawdzic(_),
-    write('Jeśli chcesz, może uda nam się załatwić tobie spotkanie z nim.')
+    write('Jeśli chcesz, może uda nam się załatwić tobie spotkanie z nim.').
 
 ending(ab) :-
     powinienem_sprawdzic(_).
