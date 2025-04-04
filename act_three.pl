@@ -8,9 +8,11 @@
 % Start aktu 3
 start_3 :-
     cleanup_3,
+    writeln('ROZDZIAŁ III.'),
+    writeln('-Minęło kilka godzin-'),
     writeln('Wiedźmin gwałtowanie odwócił głowę. Jego sluch z łatwoscia wylowil z ciszy szelest kroków na zarosnietym pokrzywami dziedzincu.'),
     action.
-start_3.
+:- start_3.
 
 cleanup_3 :-
     retractall(stage(_)),
