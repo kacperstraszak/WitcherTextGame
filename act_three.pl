@@ -3,11 +3,14 @@
 :- dynamic stage/1, gold/1, health/1, striga_health/1, player_dead/1, striga_dead/1.
 :- [actions].
 
+:- unload_file(convos).
+
 % Start aktu 3
 start_3 :-
     cleanup_3,
     writeln('Wiedźmin gwałtowanie odwócił głowę. Jego sluch z łatwoscia wylowil z ciszy szelest kroków na zarosnietym pokrzywami dziedzincu.'),
     action.
+start_3.
 
 cleanup_3 :-
     retractall(stage(_)),
@@ -27,4 +30,3 @@ a :- handle_choice(a).
 b :- handle_choice(b).
 c :- handle_choice(c).
 
-start_3.
