@@ -205,4 +205,4 @@ wierzę ci. Jeśli mi obiecasz, że zrobisz wszystko, co w twojej mocy, żeby j�
 
 funnel:
     nl, write("============================================================================="), nl,
-    halt.
+    write("Tu się wczytuje akt III"), nl.

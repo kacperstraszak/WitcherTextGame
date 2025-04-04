@@ -273,6 +273,7 @@ zaprzecz :-
         loop_dialog(5), !.
 
 zaprzecz :-
+        etap(6),
         write('- Nie bardzo, ale tobie nie zabronię.'),nl,
         dialog(7), !.
 
@@ -452,6 +453,6 @@ start :-
         write('owszem, ale wciąż masz swój wiedźmiński MEDALION, potwierdzający twoją tożsamość zawodowego łowcy potworów '),
         write('oraz OGŁOSZENIE z rozstajów, które cię sprowadziło do tego miasta. Mogą być przydatne w tej rozmowie. '), nl,
         write('- A ty siadaj. Nie, nie tu. Tam dalej, jeśli wola.'),nl,
-        write('Twój wyglad i zachowanie w karczmie dawało mu powodów, żeby się ciebie bać. Lepiej robić, co karze.'), nl,
+        write('Twój wyglad i zachowanie w karczmie dawało mu powodów, żeby się ciebie bać. Lepiej robić, co każe.'), nl,
         write('Możesz usiąść BLIŻEJ lub DALEJ od niego.'), nl,
         nl.
