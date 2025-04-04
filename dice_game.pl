@@ -8,7 +8,7 @@ start_dice_game :-
 play_round :-
     random(1, 7, D1), random(1, 7, D2), random(1, 7, D3),
     PlayerSum is D1 + D2 + D3,
-    random(1, 5, B1), random(1, 5, B2), random(1, 5, B3), % Zmodyfikowane żeby łatwiej grać
+    random(1, 7, B1), random(1, 7, B2), random(1, 7, B3),
     BankSum is B1 + B2 + B3,
     format('Twój rzut: ~w + ~w + ~w = ~w~n', [D1, D2, D3, PlayerSum]),
     format('Rzut banku:  ~w + ~w + ~w = ~w~n', [B1, B2, B3, BankSum]),
@@ -24,7 +24,7 @@ play_round :-
 play_second_round :-
     (current_bank_sum(BankSum), current_player_sum(PlayerSum) ->
         deduct_coin(1),
-        random(1, 5, B4), random(1, 5, B5), random(1, 5, B6), % Zmodyfikowane żeby łatwiej grać
+        random(1, 7, B4), random(1, 7, B5), random(1, 7, B6),
         random(1, 7, D4), random(1, 7, D5), random(1, 7, D6),
         
         FinalBankSum is BankSum + B4 + B5 + B6,
