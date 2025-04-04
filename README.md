@@ -10,3 +10,6 @@ sudo apt-get install -y swi-prolog
 ```
 swipl -s Witcher.pl -g start
 ```
+
+3. Uruchomienie aktu 3
+ swipl -s act_three.pl -g start_3
