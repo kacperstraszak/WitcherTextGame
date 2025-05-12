@@ -1,3 +1,5 @@
+/* The Wither (Act I) by Kacper Straszak */
+
 :- dynamic current_player_sum/1, current_bank_sum/1.
 
 start_dice_game :-
