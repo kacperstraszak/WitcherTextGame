@@ -3,6 +3,8 @@ module Act3.Combat where
 import Act3.State
 import System.Random (randomRIO)
 
+-- TODO: sprawdzic czy wynik chanceAttack wywolane kolejne razy nie jest taki sam jak przy 1 wywolaniu
+
 chanceJump :: GameState3 -> IO GameState3
 chanceJump state = do
   roll <- randomRIO (1, 100) :: IO Int
