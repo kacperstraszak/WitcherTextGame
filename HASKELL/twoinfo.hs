@@ -14,7 +14,7 @@ runConvo = do
     putStrLn ""
     putStr "Teraz przyszła pora, abyś zebrał informacje o zleceniu. Każdy detal Geraltowi się przyda, więc upewnij się, że niczego "
     putStrLn "nie przegapiłeś, zanim udasz się walczyć ze strzygą."
-    genOpts infoStart
+    infoLoop infoStart
 
 infoLoop ::InfoState -> IO ()
 infoLoop info = do
@@ -47,7 +47,7 @@ infoLoop info = do
                 _       -> infoLoop newInfo
 
 
-infoPolecenie :: info -> command -> IO ()
+infoPolecenie :: InfoState -> InfoCommand -> IO InfoState
 infoPolecenie info A = do
     if aWszystkie info
         then do
@@ -61,7 +61,7 @@ infoPolecenie info A = do
                         putStrLn "- Do pałacu tego nowego, którędy?"
                         putStr "- Spokojnie, zaprowadzę cię. "
                         putStr "Tylko Geralt: ostrożnie w tym pałacu, bacz na słowa, zwłaszcza przy królu. Segelin może ci poradzić,"
-                        putStrLn "abyś nie używał słowa "strzyga", tylko "królewna". Podobno kiedyś spotkał go za to gniew króla."
+                        putStrLn "abyś nie używał słowa 'strzyga', tylko 'królewna'. Podobno kiedyś spotkał go za to gniew króla."
                         putStrLn ""
                         putStrLn "============================================================================="
                         putStr "Foltest był szczupły, miał ładną - za ładną - twarz. Nie miał jeszcze czterdziestki. Siedział przy "
@@ -88,7 +88,6 @@ infoPolecenie info A = do
             nieVelerad -> do
                 putStrLn "Zostały ci do zbadania pozostałe wątki"
                 return info
-            _ -> return info
 infoPolecenie info B = do
     if bWszystkie info
         then do
@@ -131,7 +130,6 @@ infoPolecenie info B = do
             nieVelerad -> do
                 putStrLn "Zostały ci do zbadania pozostałe wątki"
                 return info
-            _ -> return info
 infoPolecenie info C = do
     if cWszystkie info
         then do
@@ -159,6 +157,7 @@ infoPolecenie info C = do
                 putStr "i zatłukł strzygę, a całość wytłumaczyłoby się jako wypadek przy pracy. Król odesłałby go z niczym, ale za to możni "
                 putStr "panowie podzieliliby się kiesą. Ostatecznie nic takiego się nie stało, wiedźmin zwiał gdy zobaczył pewnej nocy "
                 putStrLn "naszą strzygę w akcji."
+                return newInfo
             opcjaDrugaNagroda -> do
                 let newInfo = info {c = nieVelerad}
                 putStrLn "- Rozumni ludzie zapewne mają jeszcze te kiesę przy sobie."
@@ -178,16 +177,13 @@ infoPolecenie info C = do
                 putStr "- Tak, na samym początku, 6 lat temu. Rzuciła się na dwóch żołnierzy stojących na warcie przy krypcie. Jeden z nich "
                 putStrLn "przeżył. Trudno będzie nam dzisiaj powiedzieć gdzie jest, tak dawno to było."
                 putStr "- No i później, dużo później, był jeszcze ten młynarz, którego napadła pod miastem. "
-                if (not aWszystkie newInfo) and (not bWszystkie newInfo)
+                if not ( aWszystkie newInfo&& bWszystkie newInfo)
                     then putStrLn "- Jeśli chcesz, może uda nam się załatwić tobie spotkanie z nim."
                     else putStrLn ""
                 return newInfo
             nieVelerad -> do
                 putStrLn "Zostały ci do zbadania pozostałe wątki"
                 return info
-            _ -> return info
-
-    
 
 
 genOpts :: InfoState -> IO ()

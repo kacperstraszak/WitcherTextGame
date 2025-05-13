@@ -334,7 +334,7 @@ wezPolecenie state (TwoCommand Zaprzecz _) = do
             putStrLn "- Nie bardzo, ale tobie nie zabronię."
             let newState = state {game_over = True}
             _ <- dialog 7 newState
-            return newState
+            return state
 
 wezPolecenie state (TwoCommand Cierpliwość _) = do
     putStrLn ("Velerad daruje ci jeszcze " ++ show (cierpliwosc state) ++ " razy" )
