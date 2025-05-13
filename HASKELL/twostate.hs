@@ -16,7 +16,7 @@ data TwoState = TwoState
     , ja :: TwoLocation
     , ogloszenie :: Bool
     , przedstawiles :: Bool
-    , gameOver :: Bool
+    , game_over :: Bool
     } deriving (Show)
 
 act2start :: TwoState
@@ -27,5 +27,5 @@ act2start = TwoState
     , ja = Stoje
     , ogloszenie = True
     , przedstawiles = False
-    , gameOver = False
+    , game_over = False
     }

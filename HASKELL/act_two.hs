@@ -23,20 +23,40 @@ wezPolecenie state (TwoCommand Usiądź arg) = do
                     return state
                 Dalej -> do
                     putStrLn "Velerad patrzy na Geralta zdumiony, kiedy wstaje i bez słowa zmienia krzesła. Nie spodobało mu się, że przysiadł się bliżej"
-                    let newState = state {ja = Blizej, cierpliwosc = cierpliwosc state - 1}
-                    _ <- loop_dialog 1
-                    return newState
+                    if cierpliwosc state == 1
+                        then do 
+                            gameOver
+                            let newState = state {game_over = True}
+                            return newState
+                        else do
+                            let newState = state {ja = Blizej, cierpliwosc = cierpliwosc state - 1}
+                            _ <- loop_dialog 1
+                            return newState
                 Stoje -> do
                     if etap state == 1
                         then do
                             putStrLn "Velerad skrzywił się, ale nic nie powiedział. Podniósł tylko ciężki buzdygan leżący na stole."
-                            let newState = state {etap = 2, ja = Blizej, cierpliwosc = cierpliwosc state - 1}
-                            return newState
+                            if cierpliwosc state == 1
+                                then do 
+                                    gameOver
+                                    let newState = state {game_over = True}
+                                    return newState
+                                else do
+                                    let newState = state {etap = 2, ja = Blizej, cierpliwosc = cierpliwosc state - 1}
+                                    _ <- dialog 2 newState
+                                    return newState
                         else do
                             putStrLn "Decydujesz się jednak usiąść. Zapomniałeś, jednak, które miejsce wskazał ci Velerad."
-                            putStrLn "Kiedy tylko spocząłeś i wziąłeś oddech, Velerad znów cię pyta:"
-                            let newState = state {ja = Blizej, cierpliwosc = cierpliwosc state - 1}
-                            return newState
+                            if cierpliwosc state == 1
+                                then do 
+                                    gameOver
+                                    let newState = state {game_over = True}
+                                    return newState
+                                else do
+                                    putStrLn "Kiedy tylko spocząłeś i wziąłeś oddech, Velerad znów cię pyta:"
+                                    let newState = state {ja = Blizej, cierpliwosc = cierpliwosc state - 1}
+                                    _ <- loop_dialog (etap newState)
+                                    return newState
         "dalej" -> do
             case ja state of
                 Dalej -> do
@@ -52,12 +72,14 @@ wezPolecenie state (TwoCommand Usiądź arg) = do
                     if etap state == 1
                         then do
                             putStrLn "- Słucham - rzekł Velerad, bawiąc się ciężkim buzdyganem leżącym na stole."
+                            let newState = state {etap = 2, ja = Dalej}
+                            _ <- dialog 2 newState
+                            return newState
                         else do
                             putStrLn "Decydujesz się jednak usiąść. Kiedy tylko spocząłeś i wziąłeś oddech, Velerad znów cię pyta:"
                             _ <- loop_dialog (etap state)
-                            putStr ""
-                    let newState = state {ja = Dalej}
-                    return newState
+                            let newState = state {ja = Dalej}
+                            return newState
         _ -> do
             putStrLn "Możesz usiąść tylko BLIŻEJ lub DALEJ"
             return state
@@ -85,20 +107,32 @@ wezPolecenie state (TwoCommand Przedstaw _) = do
                 1 -> do
                     putStrLn "- Nazywam się Geralt."
                     putStrLn "Velerad nie chciał tego teraz slyszeć. Na jego twarzy zaczęła malować się złość."
-                    putStrLn "- Z Rivii, jak wnoszę z wymowy?"
-                    putStrLn "- Z Rivii. "
-                    putStrLn "- Może i byc Geralt, a teraz słuchaj. - Powiedział Velerad. "
-                    let newState = state {przedstawiles = True, cierpliwosc = cierpliwosc state - 1, etap = 2}
-                    _ <- dialog 2 newState
-                    return newState
+                    if cierpliwosc state == 1
+                        then do 
+                            gameOver
+                            let newState = state {game_over = True}
+                            return newState
+                        else do
+                            putStrLn "- Z Rivii, jak wnoszę z wymowy?"
+                            putStrLn "- Z Rivii. "
+                            putStrLn "- Może i byc Geralt, a teraz słuchaj. - Powiedział Velerad. "
+                            let newState = state {przedstawiles = True, cierpliwosc = cierpliwosc state - 1, etap = 2}
+                            _ <- dialog 2 newState
+                            return newState
                 _ -> do
                     putStrLn "- Nazywam się Geralt."
                     putStrLn "- Z Rivii, jak wnoszę z wymowy? - Velerad zdenerwował się lekko."
-                    putStrLn "- Z Rivii. "
-                    putStrLn "- Może i byc Geralt, ale nie o to pytam. "
-                    let newState = state {przedstawiles = True, cierpliwosc = cierpliwosc state - 1}
-                    _ <- loop_dialog (etap newState)
-                    return newState
+                    if cierpliwosc state == 1
+                        then do 
+                            gameOver
+                            let newState = state {game_over = True}
+                            return newState
+                        else do
+                            putStrLn "- Z Rivii. "
+                            putStrLn "- Może i byc Geralt, ale nie o to pytam. "
+                            let newState = state {przedstawiles = True, cierpliwosc = cierpliwosc state - 1}
+                            _ <- loop_dialog (etap newState)
+                            return newState
 wezPolecenie state (TwoCommand Pokaż obiekt) = do
     case obiekt of
         "medalion" -> do
@@ -109,18 +143,30 @@ wezPolecenie state (TwoCommand Pokaż obiekt) = do
                             putStr "Geralt rozpinasz kubrak, wydobywając spod niego okrągły medalion na srebrnym łancuszku. "
                             putStrLn "Na medalionie wyobrażony jest łeb wilka z wyszczerzonymi kłami. "
                             putStrLn "- Rozumiem, ze mam być pod wrażeniem. - Powiedział Velerad, niezbyt zachwycony. "
-                            let newState = state {etap = 2, cierpliwosc = cierpliwosc state - 1, medalion = False}
-                            _ <- dialog 2 newState
-                            return newState
+                            if cierpliwosc state == 1
+                                then do 
+                                    gameOver
+                                    let newState = state {game_over = True}
+                                    return newState
+                                else do
+                                    let newState = state {etap = 2, cierpliwosc = cierpliwosc state - 1, medalion = False}
+                                    _ <- dialog 2 newState
+                                    return newState
                         2 -> do
                             putStr "Geralt rozpina kubrak, wydobywając spod niego okrągły medalion na srebrnym łancuszku. "
                             putStrLn "Na medalionie wyobrażony jest łeb wilka z wyszczerzonymi kłami. "
                             putStrLn "- Ach, a więc to tak - powiedział Velerad coraz bardziej wzburzony. "
-                            putStr "- Łowca potworów nam się znalazł. Chcesz mi może powiedzieć, że ci trzej wilkolakami byli, co? "
-                            putStrLn "Czy może jest jakieś inne wyjaśnienie dla wiedźmina, żeby mordować bywalców karczm miejskich?"
-                            let newState = state {cierpliwosc = cierpliwosc state - 1, medalion = False}
-                            _ <- loop_dialog 2
-                            return newState
+                            if cierpliwosc state == 1
+                                then do 
+                                    gameOver
+                                    let newState = state {game_over = True}
+                                    return newState
+                                else do
+                                    putStr "- Łowca potworów nam się znalazł. Chcesz mi może powiedzieć, że ci trzej wilkolakami byli, co? "
+                                    putStrLn "Czy może jest jakieś inne wyjaśnienie dla wiedźmina, żeby mordować bywalców karczm miejskich?"
+                                    let newState = state {cierpliwosc = cierpliwosc state - 1, medalion = False}
+                                    _ <- loop_dialog 2
+                                    return newState
                         3 -> do
                             putStr "Sięgasz w rozcięcie kawtana, wygrzebujesz spod niego okrągły medalion na srebrnym łancuszku. "
                             putStrLn "Na medalionie wyobrażony jest łeb wilka z wyszczerzonymi kłami."
@@ -155,12 +201,18 @@ wezPolecenie state (TwoCommand Pokaż obiekt) = do
                 then do 
                     case etap state of
                         1 -> do
-                           putStr "Spokojnym krokiem Geralt podchodzi do Velerada, chcac wreczyc mu znalezione ogłoszenie. "
-                           putStr "To jak się poruszasz daje Veleradowi poczucie, że nie skrzywdzisz go, jednak "
-                           putStrLn "zaciska mocniej dłoń na buzdyganie. "
-                           let newState = state {cierpliwosc = cierpliwosc state - 1, etap = 3, ogloszenie = False}
-                           _ <- dialog 3 newState
-                           return newState
+                            putStr "Spokojnym krokiem Geralt podchodzi do Velerada, chcac wreczyc mu znalezione ogłoszenie. "
+                            putStr "To jak się poruszasz daje Veleradowi poczucie, że nie skrzywdzisz go, jednak "
+                            putStrLn "zaciska mocniej dłoń na buzdyganie. "
+                            if cierpliwosc state == 1
+                                then do 
+                                    gameOver
+                                    let newState = state {game_over = True}
+                                    return newState
+                                else do
+                                    let newState = state {cierpliwosc = cierpliwosc state - 1, etap = 3, ogloszenie = False}
+                                    _ <- dialog 3 newState
+                                    return newState
                         2 -> do
                             let newState = state {etap = 3, ogloszenie = False}
                             _ <- dialog 3 newState
@@ -199,32 +251,51 @@ wezPolecenie state (TwoCommand Potwierdź _) = do
                             return newState
         4 -> do
             putStrLn "- Mam - odpowiada krótko."
-            let newState = state {cierpliwosc = cierpliwosc state - 1}
-            _ <- loop_dialog 4
-            return newState
+            if cierpliwosc state == 1
+                then do 
+                    gameOver
+                    let newState = state {game_over = True}
+                    return newState
+                else do
+                    let newState = state {cierpliwosc = cierpliwosc state - 1}
+                    _ <- loop_dialog 4
+                    return newState
         5 -> do
             putStrLn "- Mam - odpowiada krótko."
-            let newState = state {cierpliwosc = cierpliwosc state - 1}
-            _ <- loop_dialog 5
-            return newState
+            if cierpliwosc state == 1
+                then do 
+                    gameOver
+                    let newState = state {game_over = True}
+                    return newState
+                else do
+                    let newState = state {cierpliwosc = cierpliwosc state - 1}
+                    _ <- loop_dialog 5
+                    return newState
         _ -> do
             putStrLn "- Pewnie"
-            _ <- dialog 7 state
-            return state
+            let newState = state {game_over = True}
+            _ <- dialog 7 newState
+            return newState
 wezPolecenie state (TwoCommand Zaprzecz _) = do
     case etap state of
         1 -> do
            putStrLn " Wiedźmin nie siada. "
            putStr "- Dobrze, więc. Nie chcesz usiąść, możesz tam stać. Nie ruszaj się tylko. - Powiedział Velerad, "
            putStr "kładąc rękę na buzdyganie, bedąc gotowym się obronić, jeśli mu zagrozisz."
-           let newState = state {etap = 2, cierpliwosc = cierpliwosc state - 1}
-           _ <- dialog 2 newState
-           return newState
+           if cierpliwosc state == 1
+                then do 
+                    gameOver
+                    let newState = state {game_over = True}
+                    return newState
+                else do
+                    let newState = state {etap = 2, cierpliwosc = cierpliwosc state - 1}
+                    _ <- dialog 2 newState
+                    return newState
         2 -> do
             if cierpliwosc state == 1
                 then do 
                     gameOver
-                    let newState = state {gameOver = True}
+                    let newState = state {game_over = True}
                     return newState
                 else do
                     putStrLn "- Bardzo śmieszne, ale jeśli nie chcesz skończyć na palu, radzę, zebyś stał się bardziej rozmowny."
@@ -235,7 +306,7 @@ wezPolecenie state (TwoCommand Zaprzecz _) = do
             if cierpliwosc state == 1
                 then do 
                     gameOver
-                    let newState = state {gameOver = True}
+                    let newState = state {game_over = True}
                     return newState
                 else do
                     putStrLn "- Bardzo śmieszne, ale jeśli nie chcesz skończyć na palu, radzę, zebyś stał się bardziej rozmowny."
@@ -248,23 +319,24 @@ wezPolecenie state (TwoCommand Zaprzecz _) = do
             putStr "- A wiec to tak. Zabijasz dwie osoby w karczmie i liczysz, ze mozesz uciec kiedy "
             putStrLn "zostawimy cie z bestią. "
             gameOver
-            let newState = state {gameOver = True}
+            let newState = state {game_over = True}
             return newState
         5 -> do 
             putStrLn "- Nie mam. - Wiedźmin odpowiada krótko."
             if cierpliwosc state == 1
                 then do
                     gameOver
-                    let newState = state {gameOver = True}
+                    let newState = state {game_over = True}
                     return newState
                 else do
                     let newState = state {cierpliwosc = cierpliwosc state - 1}
                     _ <- loop_dialog 5
                     return newState
-        6 -> do
+        _ -> do
             putStrLn "- Nie bardzo, ale tobie nie zabronię."
-            _ <- dialog 7 state
-            return state
+            let newState = state {game_over = True}
+            _ <- dialog 7 newState
+            return newState
 
 wezPolecenie state (TwoCommand Cierpliwość _) = do
     putStrLn ("Velerad daruje ci jeszcze " ++ show (cierpliwosc state) ++ " razy" )
@@ -278,29 +350,28 @@ wezPolecenie state (TwoCommand Ekwipunek _) = do
         else putStr ""
     return state
 wezPolecenie state (TwoCommand _ _) = do
-    putStrLn "Do dorobienia"
-    let newState = state { etap = etap state + 1 }
-    return newState
+    putStrLn ("Do dorobienia, etap " ++ show (etap state))
+    return state
 
 dialog :: Int -> TwoState -> IO ()
 dialog 2 _ = do
     putStr "- Ja jestem Velerad, grododzierżca Wyzimy. Co mi masz do powiedzenia, "
-    putStr "mości rozbójniku, zanim pojdziesz do lochu? Trzech zabitych, proba rzucenia "
+    putStr "mości rozbójniku, zanim pojdziesz do lochu? Dwóch zabitych, proba rzucenia "
     putStr "uroku, niezle, calkiem niezle. Za takie rzeczy u nas w Wyzimie wbija się na pal. "
-    putStr "Ale ze mnie sprawiedliwy człek, wyslucham cie przedtem. Mów."
+    putStrLn "Ale ze mnie sprawiedliwy człek, wyslucham cie przedtem. Mów."
     putStrLn "To dobry moment, żeby pokazać to ogłoszenie"
 dialog 3 state = do
     if medalion state == True
         then putStrLn "Wiedźmin rozpina kubrak, wydobywasz spod niego zwitek białej koziej skóry. "
         else putStrLn "Wiedźmin sięga w rozcięcie kawtana, wygrzebujesz z niego zwitek białej koziej skóry. "
     putStrLn "Dobyte ogłoszenie kładzie na stole przed Veleradem"
-    putStrLn "- Na rozstajach, po karczmach przybijacie - mówi cicho. - Prawda to, co napisane?'"
+    putStrLn "- Na rozstajach, po karczmach przybijacie - mówi cicho. - Prawda to, co napisane?"
     putStr "- A - mruknął Velerad, patrząc na wytrawione na skórze runy. - To taka "
     putStr "sprawa. Że też od razu się nie domyślilem. Ano, prawda, najprawdziwsza. "
     putStr "Podpisane jest: Foltest, król, pan Temerii, Pontaru i Mahakamu. Znaczy, "
     putStr "prawda. Ale orędzie orędziem, a prawo prawem. Ja tu, w Wyzimie, prawa "
     putStrLn "pilnuje i porządku! Ludzi mordować nie pozwolę! Zrozumiałeś?"
-dialog 4 _ = putStrLn "Medalion wiedźmiński masz?"
+dialog 4 _ = putStrLn "- Medalion wiedźmiński masz?"
 dialog 5 _ = putStrLn "- Imię jakies masz? Może być byle jakie, nie pytam z ciekawości, tylko dla ułatwienia rozmowy. "
 dialog 6 _ = do
     putStrLn ""
@@ -377,9 +448,10 @@ start_act_two = do
 
 loop :: TwoState -> IO ()
 loop state
-  | etap state >= 9 = putStrLn "Osiągnięto etap 9. Koniec gry."
+  | game_over state = putStr "KONIEC GRY"
   | otherwise = do
       cmd <- getTwoCommand
+      putStrLn ""
       newState <- wezPolecenie state cmd
       case command cmd of
         _       -> loop newState
