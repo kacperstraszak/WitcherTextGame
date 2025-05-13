@@ -349,9 +349,7 @@ wezPolecenie state (TwoCommand Ekwipunek _) = do
         then putStrLn "Ogłoszenie"
         else putStr ""
     return state
-wezPolecenie state (TwoCommand _ _) = do
-    putStrLn ("Do dorobienia, etap " ++ show (etap state))
-    return state
+wezPolecenie state (TwoCommand Halt _) = return state
 
 dialog :: Int -> TwoState -> IO ()
 dialog 2 _ = do
@@ -454,6 +452,7 @@ loop state
       putStrLn ""
       newState <- wezPolecenie state cmd
       case command cmd of
+        Halt    -> putStr "KONIEC GRY"
         _       -> loop newState
 
 
@@ -470,6 +469,7 @@ getTwoCommand = do
       "zaprzecz"            -> TwoCommand Zaprzecz ""
       "przedstaw_się"       -> TwoCommand Przedstaw ""
       "cierpliwość_velerada"-> TwoCommand Cierpliwość ""
+      "halt"                -> TwoCommand Halt ""
       "ekwipunek"           -> TwoCommand Ekwipunek ""
       _                     -> TwoCommand Invalid ""
     (cmd:arg:_) -> case cmd of

@@ -2,7 +2,7 @@ module TwoState where
  
 data TwoLocation = Stoje | Blizej | Dalej deriving (Eq, Show)
 
-data Cmd = Instrukcje | Usiądź | Pokaż | Potwierdź | Zaprzecz | Przedstaw | Cierpliwość | Ekwipunek | Invalid deriving (Eq, Show)
+data Cmd = Instrukcje | Usiądź | Pokaż | Potwierdź | Zaprzecz | Przedstaw | Cierpliwość | Ekwipunek | Halt | Invalid deriving (Eq, Show)
 
 data TwoCommand = TwoCommand
     { command :: Cmd
