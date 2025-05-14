@@ -14,7 +14,14 @@ import Control.Monad (when)
 import System.Exit (exitSuccess)
 
 main :: IO ()
-main = gameLoop initialState
+main = do 
+  putStrLn "Witaj w grze \"Wiedźmin\"!"
+  putStrLn "ROZDZIAŁ I.\n"
+  showHelp
+  putStrLn "Jest późne popołudnie, kramy powroźników i rymarzy juz zamkniete, a uliczka pusta."
+  putStrLn "W powietrzu unosi się zapach gotowanej kapusty i smoły, mieszając się z ostrą wonią rynsztoków."
+  putStrLn "Cienie wieczoru już pełzną po murach, a w oddali widać pierwszych strażników rozpoczynających wieczorny obchód. Ich ciężkie buty stukają o bruk."
+  gameLoop initialState
 
 gameLoop :: GameState -> IO ()
 gameLoop state = do
