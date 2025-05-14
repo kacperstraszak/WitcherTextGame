@@ -1,5 +1,5 @@
 -- The Witcher (Act III) by Angelika Ostrowska
-module MainActThree where
+module Act3.MainActThree where
 
 import Act3.Actions
 import Act3.State

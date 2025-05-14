@@ -20,7 +20,7 @@ initialState :: GameState
 initialState = GameState
   { location = Gate
   , health = 50
-  , gold = 22
+  , gold = 15
   , hasBeer = False
   , threwMug = False
   , inDiceGame = False
