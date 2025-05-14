@@ -28,7 +28,7 @@ handleCombat state A = do
   damage <- randomRIO (8, 12) :: IO Int
   putStrLn $ "Szybki atak! Zadajesz " ++ show damage ++ " obrażeń!"
   newState <- applyDamageToEnemies state damage
-  checkVictory newState
+  enemyTurn newState
 
 handleCombat state B = do
   chance <- randomRIO (1, 100) :: IO Int
@@ -37,7 +37,7 @@ handleCombat state B = do
       damage <- randomRIO (15, 25) :: IO Int
       putStrLn $ "Mocny cios trafia celnie! Zadajesz " ++ show damage ++ " obrażeń!"
       newState <- applyDamageToEnemies state damage
-      checkVictory newState
+      enemyTurn newState
     else do
       putStrLn "Mocny cios chybił!"
       enemyTurn state
