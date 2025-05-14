@@ -28,8 +28,12 @@ start_act_two = do
 loop :: TwoState -> IO ()
 loop state
   | game_over state = do
-    putStr "KONIEC GRY"
-    exitSuccess
+    input <- getLine
+    if input == "tak"
+      then start_act_two
+      else do
+        putStr "KONIEC GRY"
+        exitSuccess
   | otherwise = do
       cmd <- getTwoCommand
       putStrLn ""

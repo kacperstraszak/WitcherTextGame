@@ -260,7 +260,7 @@ wezPolecenie state (TwoCommand Potwierdź _) = do
                     return newState
         5 -> do
             putStrLn "- Mam - odpowiada krótko."
-            if cierpliwosc state == 1
+            if cierpliwosc state == 1 
                 then do 
                     gameOver
                     let newState = state {game_over = True}
