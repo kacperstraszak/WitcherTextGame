@@ -2,6 +2,7 @@ module TwoInfo where
 
 import TwoState
 import System.IO (hFlush, stdout)
+import Act3.MainActThree
 
 runConvo :: IO ()
 runConvo = do
@@ -46,6 +47,7 @@ endInfo = do
     putStrLn "- Król bezwarunkowo każe ściąć wiedźmina?"
     putStr "- Król nie wie. To jasne, że zabijesz ją, gdy się zrobi gorąco, czy mi się to podoba, czy nie. Bo inaczej ona ciebie zabije. Nie dopuszczę, jednak, aby zabito ją nie próbując uratować. Nie będę wiedział, co się tam wydarzy, ale"
     putStrLn " wierzę ci. Jeśli mi obiecasz, że zrobisz wszystko, co w twojej mocy, żeby ją odczarować, puszczę cię wolno, jeżeli ona nie przeżyje. Obiecasz mi?"
+    main_act_three
 
 canPalace :: InfoState -> Bool
 canPalace info = do

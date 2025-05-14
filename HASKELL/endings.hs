@@ -1,11 +1,14 @@
 module Endings where
 
 import GameState
+import MainActTwo
+import System.Exit (exitSuccess)
 
 badEnding :: IO GameState
 badEnding = do
   putStrLn "Krew zalewa ci oczy. Ostatnie, co słyszysz, to rechot drągala..."
   putStrLn "KONIEC GRY"
+  exitSuccess
   return initialState
 
 goodEnding :: IO GameState
@@ -23,4 +26,6 @@ goodEnding = do
   putStrLn "\nStrażnicy nie odpowiadają. Kiwają tylko głowami, jak dzieci. Wychodzą pierwsi, ty ruszasz za nimi, chowając miecz do pochwy."
   putStrLn "Za twoimi plecami – milczenie, krew i oczy, które już nigdy nie spojrzą na świat tak samo."
   putStrLn "\nKONIEC ROZDZIAŁU I."
+  main_act_two
+  exitSuccess
   return initialState { location = Gate }

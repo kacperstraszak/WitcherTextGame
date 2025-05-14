@@ -18,9 +18,3 @@ ghc -odir build -hidir build --make Witcher.hs
 ```
 .\Witcher.exe
 ```
-
-5. TYMCZASOWO - Kompilacja i uruchomienie aktu 3
-```
-ghc -odir build3 -hidir build3 --make .\Act3\main.hs
-.\Act3\main.exe
-```

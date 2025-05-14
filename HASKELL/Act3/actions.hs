@@ -4,6 +4,7 @@ import Act3.Combat
 import Act3.State
 import Commands (Command (..))
 import System.IO (hFlush, stdout)
+import System.Exit (exitSuccess)
 
 type Stage = Int
 
@@ -457,13 +458,17 @@ badEnding :: GameState3 -> IO ()
 badEnding state = do
   putStrLn "Umarłeś."
   putStrLn "KONIEC GRY."
+  exitSuccess
 
 badEnding2 :: GameState3 -> IO ()
 badEnding2 state = do
   putStrLn "Nie udało się odczarować strzygi."
   putStrLn "KONIEC GRY."
+  exitSuccess
 
 goodEnding :: GameState3 -> IO ()
 goodEnding state = do
   putStrLn "Odczarowałeś strzygę. Dobre zakończenie."
   putStrLn "KONIEC GRY."
+  exitSuccess
+

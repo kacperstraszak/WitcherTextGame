@@ -1,12 +1,13 @@
-module Main where
+module MainActTwo where
 
 import TwoState
 import TwoInfo
 import System.IO (hFlush, stdout)
 import WezPolecenie
+import System.Exit (exitSuccess)
 
-main :: IO ()
-main = start_act_two 
+main_act_two :: IO ()
+main_act_two = start_act_two 
 
 start_act_two :: IO ()
 start_act_two = do
@@ -26,7 +27,9 @@ start_act_two = do
 
 loop :: TwoState -> IO ()
 loop state
-  | game_over state = putStr "KONIEC GRY"
+  | game_over state = do
+    putStr "KONIEC GRY"
+    exitSuccess
   | otherwise = do
       cmd <- getTwoCommand
       putStrLn ""

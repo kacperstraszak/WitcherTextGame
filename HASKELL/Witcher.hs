@@ -11,6 +11,7 @@ import Endings
 import DiceGame
 import System.IO (hFlush, stdout)
 import Control.Monad (when)
+import System.Exit (exitSuccess)
 
 main :: IO ()
 main = gameLoop initialState
@@ -20,7 +21,9 @@ gameLoop state = do
   describeLocation state
   command <- getCommand
   case command of
-    Halt -> putStrLn "Do zobaczenia!"
+    Halt -> do
+      putStrLn "Do zobaczenia!"
+      exitSuccess
     _ -> do
       newState <- handleCommand state command
       when (health newState > 0) $ gameLoop newState
